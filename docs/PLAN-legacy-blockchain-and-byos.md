@@ -46,3 +46,9 @@ Vast.ai model (per its docs): hosts list machines as offers after validation, se
 - Footer reads "Powered by DigitalQ" (single footer component, easy to remove once a legal entity exists).
 - Structured data (JSON-LD etc.) stays neutral: TechArima only, no DigitalQ operator reference.
 - Terms and Privacy keep naming TechArima; no explicit statement of who the operator is. Revisit how to manage this once billing starts.
+
+## 6. Product and ownership decisions (owner)
+- Product names under TechArima: ArimaLite, ArimaRun, ArimaPods (Arima names stay with TechArima; DigitalQ uses dQ, dQLite, dQRun as white-label labels).
+- One code base. **TechArima owns the code**; DigitalQ is a white-label licensee and sales/strategic partner. Only front-end labels differ by brand.
+- Internal setup, terminal output, service and path names stay `arima` / `arima-agent` for every brand (no dQ names in internals).
+- To do: written white-label license and partner agreement; confirm any code authored under DigitalQ is assigned to TechArima; trademark check on the Arima names; brand-config layer; merge `arimalite` and `digitalq-lite` into one repo.
