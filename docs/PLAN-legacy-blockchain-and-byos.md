@@ -41,3 +41,8 @@ Vast.ai model (per its docs): hosts list machines as offers after validation, se
 1. Is the Arima token real and live (contract, chain)? Anything the site can state about it?
 2. Is the rented-compute offering the same as dQ/digitalq.net, or should ta-website just point there?
 3. Keep the techarima.com brand for BYOS/Rent, or move it under DigitalQ?
+
+## 5. Decisions (owner)
+- Footer reads "Powered by DigitalQ" (single footer component, easy to remove once a legal entity exists).
+- Structured data (JSON-LD etc.) stays neutral: TechArima only, no DigitalQ operator reference.
+- Terms and Privacy keep naming TechArima; no explicit statement of who the operator is. Revisit how to manage this once billing starts.

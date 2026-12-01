@@ -116,7 +116,7 @@ export default function Footer() {
         </div>
 
         <div className="my-10 text-sm text-center text-gray-600 dark:text-gray-400">
-          Copyright © 2020–{Math.max(2026, new Date().getFullYear())} TechArima. Designed by{" "}
+          Copyright © 2020–{Math.max(2026, new Date().getFullYear())} TechArima. Powered by{" "}
           <a  
             href="https://digitalq.net/"
             target="_blank"
