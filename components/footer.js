@@ -120,8 +120,9 @@ export default function Footer() {
           <a  
             href="https://digitalq.net/"
             target="_blank"
-            rel="noopener">
-            DigitalQ.
+            rel="noopener"
+            style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
+            DigitalQ
           </a>{" "}
         
         </div>
