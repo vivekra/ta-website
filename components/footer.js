@@ -5,7 +5,8 @@ import Container from "./container";
 
 export default function Footer() {
   const navigation = [
-    { name: "Products", 
+    { name: "Cloud GPUs", path: "/cloud-gpus" },
+   { name: "Products", 
     path: "/products" 
    },
    { name: "Services", 

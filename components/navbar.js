@@ -4,7 +4,8 @@ import { Disclosure } from "@headlessui/react";
 
 export default function Navbar() {
   const navigation = [
-    { name: "Products", 
+    { name: "Cloud GPUs", path: "/cloud-gpus" },
+   { name: "Products", 
     path: "/products" 
    },
    { name: "Services", 
