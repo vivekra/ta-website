@@ -24,7 +24,7 @@ export default function ContactForm() {
 
                 <div className="inline-flex space-x-2 items-center">
 
-                  <span>cloudcas@arima.io</span>
+                  <span>cloudcas@techarima.com</span>
                 </div>
 
 

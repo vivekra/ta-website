@@ -17,7 +17,7 @@ export default function Footer() {
     path: "/about-us" 
    },
    { name: "Blog", 
-    path: "https://blog.arima.io" 
+    path: "https://blog.techarima.com" 
    },
   ];
   const legal = [ { name: "Terms", 

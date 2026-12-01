@@ -16,7 +16,7 @@ export default function Navbar() {
     path: "/about-us" 
    },
    { name: "Blog", 
-    path: "https://blog.arima.io" 
+    path: "https://blog.techarima.com" 
    },
  
 
@@ -77,7 +77,7 @@ export default function Navbar() {
                         </a>
                       </Link>
                     ))}
-                    <Link href="https://arima.io">
+                    <Link href="https://cloud.techarima.com">
                       <a className="w-full px-6 py-2 mt-3 text-center text-white bg-[#00519d] rounded-md lg:ml-5">
                         Get Started
                       </a>
@@ -105,7 +105,7 @@ export default function Navbar() {
         </div>
 
         <div className="hidden mr-3 space-x-4 lg:flex nav__item">
-          <Link href="https://arima.io">
+          <Link href="https://cloud.techarima.com">
             <a className="px-6 py-2 text-white bg-[#00519D] rounded-md md:ml-5">
               Get Started
             </a>

@@ -6,7 +6,7 @@ import Footer from "../components/footer";
 import Container from "../components/container";
 import PopupWidget from "../components/popupWidget";
 
-const CTA_URL = "https://arima.io";
+const CTA_URL = "https://cloud.techarima.com";
 
 const products = [
   {
