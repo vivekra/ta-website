@@ -119,7 +119,7 @@ export default function Footer() {
         <div className="my-10 text-sm text-center text-gray-600 dark:text-gray-400">
           Copyright © 2020–{Math.max(2026, new Date().getFullYear())} TechArima. Powered by{" "}
           <a  
-            href="https://digitalq.net/"
+            href="https://digitalq.co.in/"
             target="_blank"
             rel="noopener"
             style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
