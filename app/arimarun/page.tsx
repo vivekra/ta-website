@@ -49,10 +49,10 @@ export default function ArimaRun() {
         <Terminal
           title="arimarun"
           lines={[
-            { t: "cmd", s: "arima run deploy --git github.com/acme/shop" },
+            { t: "cmd", s: "arimarun deploy --git github.com/acme/shop" },
             { t: "out", s: "Building image from Dockerfile ..." },
             { t: "out", s: "Rolling out revision shop-00012 ..." },
-            { t: "ok", s: "https://shop-acme.example.app  (min 0, max 10)" },
+            { t: "ok", s: "https://shop-acme.cloudobby.com  (min 0, max 10)" },
           ]}
         />
       </PageHero>

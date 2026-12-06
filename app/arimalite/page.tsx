@@ -42,11 +42,11 @@ export default function ArimaLite() {
         <Terminal
           title="arimalite"
           lines={[
-            { t: "cmd", s: "arima lite serve --model llama-3-8b --gpu 1" },
+            { t: "cmd", s: "arimalite serve --model llama-3-8b --gpu 1" },
             { t: "out", s: "Provisioning GPU on your chosen target ..." },
             { t: "out", s: "Loading weights, warming up ..." },
             { t: "ok", s: "OpenAI-compatible endpoint ready" },
-            { t: "ok", s: "https://llm-acme.example.app/v1" },
+            { t: "ok", s: "https://llm-acme.cloudobby.com/v1" },
           ]}
         />
       </PageHero>
