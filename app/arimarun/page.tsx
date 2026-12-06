@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, GitBranch, Globe, KeyRound, Scale, Split } from "lucide-react";
+import { Container, GitBranch, Globe, KeyRound, RefreshCw, Receipt, Scale, Split, Cpu } from "lucide-react";
 import { CtaBand, Feature, PageHero, Section, Terminal } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
@@ -20,12 +20,15 @@ const jsonLd = {
 };
 
 const F = [
-  { icon: Container, title: "Docker in, service out", text: "Deploy any container that listens on a port. No YAML required.", href: "" },
-  { icon: GitBranch, title: "Deploy from Git", text: "Connect a repository and ship on every push.", href: "" },
-  { icon: Scale, title: "Autoscaling to zero", text: "Pay only while serving traffic, and scale up when it spikes.", href: "" },
-  { icon: Split, title: "Revisions and rollouts", text: "Roll back instantly and split traffic for safe releases.", href: "" },
-  { icon: Globe, title: "HTTPS and domains", text: "Automatic certificates and your own custom domains.", href: "" },
-  { icon: KeyRound, title: "Secrets and config", text: "Manage environment variables and secrets per service.", href: "" },
+  { icon: Container, title: "Docker in, service out", text: "Deploy any container that listens on a port. No YAML required.", href: "/platform/deploy" },
+  { icon: GitBranch, title: "Deploy from Git", text: "Connect a repository and ship on every push.", href: "/platform/deploy" },
+  { icon: Scale, title: "Autoscaling to zero", text: "Pay only while serving traffic, and scale up when it spikes.", href: "/platform/scale" },
+  { icon: Split, title: "Revisions and rollouts", text: "Roll back instantly and split traffic for safe releases.", href: "/platform/deploy" },
+  { icon: Globe, title: "HTTPS and domains", text: "Automatic certificates and your own custom domains.", href: "/platform/secure" },
+  { icon: KeyRound, title: "Secrets and config", text: "Manage environment variables and secrets per service.", href: "/platform/secure" },
+  { icon: Cpu, title: "Models or containers", text: "Deploy an LLM or your own container and get an OpenAI-compatible endpoint.", href: "/solutions/models" },
+  { icon: RefreshCw, title: "Automatic restart", text: "If a node fails, the workload restarts on another node, so you ship the app, not the infrastructure.", href: "/platform/scale" },
+  { icon: Receipt, title: "Pay for what is delivered", text: "Billed by usage, with no long-term commitment. Early access is open with no minimums.", href: "/contact" },
 ];
 
 const MAP = [
