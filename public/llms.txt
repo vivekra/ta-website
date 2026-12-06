@@ -1,0 +1,16 @@
+# TechArima
+
+> TechArima is a future technology company. Tagline: Innovate the future. It builds platforms that put AI and applications into production.
+
+## Products (early access)
+- [ArimaLite](https://techarima.com/arimalite): AI deployment platform. Deploy models, agents and apps to GPU or CPU compute on your cloud, a partner cloud or your own servers.
+- [ArimaRun](https://techarima.com/arimarun): Managed Kubernetes and container deployment. Deploy a container image or Git repo and get an autoscaling HTTPS service, similar in spirit to Google Cloud Run.
+
+## Company
+- History: started in blockchain in Dec 2020 (certificate app, Arima token, NFT marketplace work), then moved to an AI deployment platform and cloud infrastructure.
+- [About](https://techarima.com/about)
+- [Contact](https://techarima.com/contact)
+
+## Platform
+- [Platform suite](https://techarima.com/platform): deploy, serve, scale, connect, observe, secure.
+- [Solutions](https://techarima.com/solutions)

@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Brand: blue #00519D and red #E61528, taken from the TechArima logo.
+   Flat colour, hairline borders, square corners: no glows, glass or gradients. */
+:root {
+  --bg: 255 255 255;
+  --panel: 244 246 249;
+  --line: 207 213 223;
+  --ink: 13 22 38;
+  --dim: 86 96 112;
+  --brand: 0 81 157;
+  --brand-text: 0 81 157;
+  --accent: 230 21 40;
+  --logo-blue: #00519d;
+  --logo-red: #e61528;
+  color-scheme: light;
+}
+.dark {
+  --bg: 9 24 54;
+  --panel: 15 34 72;
+  --line: 40 63 108;
+  --ink: 240 243 248;
+  --dim: 160 176 204;
+  --brand: 20 110 210;
+  --brand-text: 96 170 255;
+  --accent: 255 69 87;
+  --logo-blue: #5aa9ff;
+  --logo-red: #ff4557;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  font-size: 17px;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern", "liga";
+}
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: rgb(var(--brand) / .25); }
+.ta-blue { fill: var(--logo-blue); }
+.ta-red { fill: var(--logo-red); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
+
+  /* Buttons: rectangular, solid, no scale or glow effects. */
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[3px] px-6 text-[15px] font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand; }
+  .btn-primary { @apply bg-brand text-white hover:bg-ink hover:text-bg; }
+  .btn-ghost { @apply border border-ink/80 text-ink hover:bg-ink hover:text-bg; }
+  .link-arrow { @apply inline-flex items-center gap-1 text-[15px] font-semibold text-brand-text hover:underline underline-offset-4; }
+
+  /* Top menu: blue text, red underline on hover or open. */
+  .nav-link { @apply relative inline-flex min-h-[44px] items-center gap-1 px-3.5 text-[15px] font-semibold text-ink/85 transition-colors hover:text-brand-text; }
+  .nav-link::after { content: ""; @apply absolute bottom-1.5 left-3.5 right-3.5 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-200; }
+  .nav-link:hover::after, .nav-link[data-open="true"]::after { @apply scale-x-100; }
+
+  /* Cards: flat, hairline border, colour change on hover. */
+  .card { @apply rounded-[4px] border border-line bg-panel p-7 transition-colors duration-150; }
+  .card-hover { @apply hover:border-brand; }
+
+  /* Section label. */
+  .eyebrow { @apply inline-flex items-center text-[14px] font-semibold uppercase tracking-[0.16em] text-brand-text md:text-[15px]; }
+
+  /* The highlighted word in headlines is flat brand blue. */
+  .grad-text { @apply text-brand-text; }
+}
