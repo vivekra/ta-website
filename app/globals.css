@@ -15,6 +15,12 @@
   --accent: 230 21 40;
   --logo-blue: #00519d;
   --logo-red: #e61528;
+  --art-card: 244 246 249;
+  --art-stroke: 190 199 214;
+  --art-text: 13 22 38;
+  --art-dim: 86 96 112;
+  --art-grid: 13 22 38;
+  --art-amber: 217 138 0;
   color-scheme: light;
 }
 .dark {
@@ -28,6 +34,12 @@
   --accent: 255 69 87;
   --logo-blue: #5aa9ff;
   --logo-red: #ff4557;
+  --art-card: 15 34 72;
+  --art-stroke: 44 74 128;
+  --art-text: 255 255 255;
+  --art-dim: 159 180 216;
+  --art-grid: 90 169 255;
+  --art-amber: 255 180 84;
   color-scheme: dark;
 }
 

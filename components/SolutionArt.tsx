@@ -1,5 +1,5 @@
 /**
- * Artwork for the solution pages. One layout, per-solution content: who calls in (left), the
+ * Artwork for the solution pages. Transparent background and theme variables (--art-*), so in light mode it sits on the white page and in dark mode on the navy page. One layout, per-solution content: who calls in (left), the
  * TechArima hub (centre), what runs (right), and where it runs (footer). No invented numbers.
  */
 type Side = { t: string; s: string };
@@ -65,11 +65,10 @@ export function SolutionArt({ slug, className = "" }: { slug: string; className?
   const sc = SCENES[slug];
   if (!sc) return null;
   const rows = [64, 164, 264];
-  const label = { fontSize: 10.5, fontWeight: 600, letterSpacing: 1.4, fill: "#9fb4d8" } as const;
+  const label = { fontSize: 10.5, fontWeight: 600, letterSpacing: 1.4, fill: "rgb(var(--art-dim))" } as const;
   return (
     <svg viewBox="0 0 560 420" className={className} role="img" aria-label={sc.aria} xmlns="http://www.w3.org/2000/svg" fontFamily="var(--font-sans), sans-serif">
-      <rect width="560" height="420" rx="4" fill="#091836" />
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <line key={i} x1="0" y1={20 + i * 52} x2="560" y2={20 + i * 52} stroke="#5aa9ff" strokeOpacity="0.07" />)}
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <line key={i} x1="0" y1={20 + i * 52} x2="560" y2={20 + i * 52} stroke="rgb(var(--art-grid))" strokeOpacity="0.07" />)}
 
       <text x="24" y="34" {...label}>{sc.leftLabel}</text>
       <text x="228" y="34" {...label}>TECHARIMA</text>
@@ -77,11 +76,11 @@ export function SolutionArt({ slug, className = "" }: { slug: string; className?
 
       {rows.map((y, i) => (
         <g key={sc.left[i].t}>
-          <rect x="24" y={y} width="112" height="52" rx="3" fill="#0f2248" stroke="#2c4a80" />
-          <rect x="36" y={y + 14} width="10" height="10" fill={i === 1 ? "#ff4557" : "#5aa9ff"} />
-          <text x="54" y={y + 23} fontSize="12" fontWeight="600" fill="#fff">{sc.left[i].t}</text>
-          <text x="36" y={y + 41} fontSize="9.5" fill="#9fb4d8">{sc.left[i].s}</text>
-          <path d={`M136 ${y + 26} C 190 ${y + 26}, 190 176, 232 176`} fill="none" stroke={i === 1 ? "#ff4557" : "#5aa9ff"} strokeWidth="1.6" strokeDasharray="5 5" />
+          <rect x="24" y={y} width="112" height="52" rx="3" fill="rgb(var(--art-card))" stroke="rgb(var(--art-stroke))" />
+          <rect x="36" y={y + 14} width="10" height="10" fill={i === 1 ? "var(--logo-red)" : "var(--logo-blue)"} />
+          <text x="54" y={y + 23} fontSize="12" fontWeight="600" fill="rgb(var(--art-text))">{sc.left[i].t}</text>
+          <text x="36" y={y + 41} fontSize="9.5" fill="rgb(var(--art-dim))">{sc.left[i].s}</text>
+          <path d={`M136 ${y + 26} C 190 ${y + 26}, 190 176, 232 176`} fill="none" stroke={i === 1 ? "var(--logo-red)" : "var(--logo-blue)"} strokeWidth="1.6" strokeDasharray="5 5" />
         </g>
       ))}
 
@@ -98,20 +97,20 @@ export function SolutionArt({ slug, className = "" }: { slug: string; className?
 
       {rows.map((y, i) => (
         <g key={sc.right[i].t}>
-          <path d={`M362 176 C 380 176, 380 ${y + 26}, 398 ${y + 26}`} fill="none" stroke="#5aa9ff" strokeWidth="1.6" strokeDasharray="5 5" />
-          <rect x="398" y={y} width="138" height="52" rx="3" fill="#0f2248" stroke="#2c4a80" />
-          <rect x="398" y={y} width="4" height="52" fill={i === 1 ? "#ffb454" : "#5aa9ff"} />
-          <text x="414" y={y + 22} fontSize="12" fontWeight="600" fill="#fff">{sc.right[i].t}</text>
-          <text x="414" y={y + 40} fontSize="9.5" fill="#9fb4d8">{sc.right[i].s}</text>
+          <path d={`M362 176 C 380 176, 380 ${y + 26}, 398 ${y + 26}`} fill="none" stroke="var(--logo-blue)" strokeWidth="1.6" strokeDasharray="5 5" />
+          <rect x="398" y={y} width="138" height="52" rx="3" fill="rgb(var(--art-card))" stroke="rgb(var(--art-stroke))" />
+          <rect x="398" y={y} width="4" height="52" fill={i === 1 ? "rgb(var(--art-amber))" : "var(--logo-blue)"} />
+          <text x="414" y={y + 22} fontSize="12" fontWeight="600" fill="rgb(var(--art-text))">{sc.right[i].t}</text>
+          <text x="414" y={y + 40} fontSize="9.5" fill="rgb(var(--art-dim))">{sc.right[i].s}</text>
         </g>
       ))}
 
-      <line x1="24" y1="352" x2="536" y2="352" stroke="#2c4a80" />
+      <line x1="24" y1="352" x2="536" y2="352" stroke="rgb(var(--art-stroke))" />
       <text x="24" y="376" {...label}>{sc.footLabel}</text>
       {sc.chips.map((p, i) => (
         <g key={p} transform={`translate(${268 + i * 90} 362)`}>
-          <rect width="82" height="26" rx="2" fill="#0f2248" stroke="#2c4a80" />
-          <text x="41" y="17" textAnchor="middle" fontSize="10.5" fill="#fff">{p}</text>
+          <rect width="82" height="26" rx="2" fill="rgb(var(--art-card))" stroke="rgb(var(--art-stroke))" />
+          <text x="41" y="17" textAnchor="middle" fontSize="10.5" fill="rgb(var(--art-text))">{p}</text>
         </g>
       ))}
     </svg>
