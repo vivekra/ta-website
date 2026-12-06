@@ -21,6 +21,7 @@
   --art-dim: 86 96 112;
   --art-grid: 13 22 38;
   --art-amber: 217 138 0;
+  --art-track: 224 229 238;
   color-scheme: light;
 }
 .dark {
@@ -40,6 +41,7 @@
   --art-dim: 159 180 216;
   --art-grid: 90 169 255;
   --art-amber: 255 180 84;
+  --art-track: 27 53 104;
   color-scheme: dark;
 }
 

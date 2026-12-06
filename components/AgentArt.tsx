@@ -2,13 +2,13 @@
  * Hero artwork: agents talking to agents through the AI deployment platform.
  * A globe (compute everywhere) with orbits, ArimaLite at the centre as the hub, four agents
  * passing messages through it, and three outcome chips: lower cost, less time, accurate data.
- * Fixed navy panel in both themes so it reads like a control-room view. No invented numbers.
+ * Transparent background with theme variables (--art-*): sits on the white page in light mode and on the navy page in dark mode; the globe stays a dark sphere. No invented numbers.
  */
 const AGENTS = [
-  { x: 20, y: 70, name: "Agent A", role: "Research", c: "#5aa9ff" },
-  { x: 452, y: 50, name: "Agent B", role: "Analysis", c: "#ff4557" },
-  { x: 462, y: 270, name: "Agent C", role: "Decision", c: "#5aa9ff" },
-  { x: 14, y: 280, name: "Agent D", role: "Action", c: "#ffb454" },
+  { x: 20, y: 70, name: "Agent A", role: "Research", c: "var(--logo-blue)" },
+  { x: 452, y: 50, name: "Agent B", role: "Analysis", c: "var(--logo-red)" },
+  { x: 462, y: 270, name: "Agent C", role: "Decision", c: "var(--logo-blue)" },
+  { x: 14, y: 280, name: "Agent D", role: "Action", c: "rgb(var(--art-amber))" },
 ];
 const HUB = { x: 280, y: 200 };
 
@@ -24,11 +24,9 @@ export function AgentArt({ className = "" }: { className?: string }) {
         <clipPath id="aa-clip"><circle cx={HUB.x} cy={HUB.y} r="118" /></clipPath>
       </defs>
 
-      <rect width="560" height="500" rx="4" fill="#091836" />
-
       {/* stars */}
       {[[40,30],[120,20],[210,40],[360,24],[520,30],[540,150],[30,200],[60,430],[330,470],[250,455],[530,420]].map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.2" fill="#5aa9ff" opacity="0.5" />
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.2" fill="var(--logo-blue)" opacity="0.5" />
       ))}
 
       {/* globe */}
@@ -48,9 +46,9 @@ export function AgentArt({ className = "" }: { className?: string }) {
       <circle cx={HUB.x} cy={HUB.y} r="118" fill="none" stroke="#5aa9ff" strokeOpacity="0.7" strokeWidth="1.5" />
 
       {/* orbits */}
-      <ellipse cx={HUB.x} cy={HUB.y} rx="235" ry="82" transform={`rotate(-18 ${HUB.x} ${HUB.y})`} fill="none" stroke="#5aa9ff" strokeOpacity="0.55" strokeWidth="1.5" />
-      <ellipse cx={HUB.x} cy={HUB.y} rx="225" ry="70" transform={`rotate(22 ${HUB.x} ${HUB.y})`} fill="none" stroke="#ff4557" strokeOpacity="0.8" strokeWidth="1.5" />
-      <ellipse cx={HUB.x} cy={HUB.y} rx="205" ry="150" transform={`rotate(-50 ${HUB.x} ${HUB.y})`} fill="none" stroke="#ffb454" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="2 6" />
+      <ellipse cx={HUB.x} cy={HUB.y} rx="235" ry="82" transform={`rotate(-18 ${HUB.x} ${HUB.y})`} fill="none" stroke="var(--logo-blue)" strokeOpacity="0.55" strokeWidth="1.5" />
+      <ellipse cx={HUB.x} cy={HUB.y} rx="225" ry="70" transform={`rotate(22 ${HUB.x} ${HUB.y})`} fill="none" stroke="var(--logo-red)" strokeOpacity="0.8" strokeWidth="1.5" />
+      <ellipse cx={HUB.x} cy={HUB.y} rx="205" ry="150" transform={`rotate(-50 ${HUB.x} ${HUB.y})`} fill="none" stroke="rgb(var(--art-amber))" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="2 6" />
 
       {/* messages: agent to hub */}
       {AGENTS.map((a) => {
@@ -74,11 +72,11 @@ export function AgentArt({ className = "" }: { className?: string }) {
       {/* agents */}
       {AGENTS.map((a) => (
         <g key={a.name} transform={`translate(${a.x} ${a.y})`}>
-          <rect width="94" height="48" rx="3" fill="#0f2248" stroke={a.c} strokeOpacity="0.8" strokeWidth="1.2" />
+          <rect width="94" height="48" rx="3" fill="rgb(var(--art-card))" stroke={a.c} strokeOpacity="0.8" strokeWidth="1.2" />
           <rect x="10" y="12" width="12" height="12" fill={a.c} />
-          <circle cx="16" cy="18" r="3" fill="#0f2248" />
-          <text x="30" y="22" fontSize="12" fontWeight="600" fill="#fff">{a.name}</text>
-          <text x="10" y="39" fontSize="10" fill="#9fb4d8">{a.role}</text>
+          <circle cx="16" cy="18" r="3" fill="rgb(var(--art-card))" />
+          <text x="30" y="22" fontSize="12" fontWeight="600" fill="rgb(var(--art-text))">{a.name}</text>
+          <text x="10" y="39" fontSize="10" fill="rgb(var(--art-dim))">{a.role}</text>
         </g>
       ))}
 
@@ -89,13 +87,13 @@ export function AgentArt({ className = "" }: { className?: string }) {
         { x: 376, t: "Accurate data", d: "same context, every agent" },
       ].map((c) => (
         <g key={c.t} transform={`translate(${c.x} 396)`}>
-          <rect width="164" height="76" rx="3" fill="#0f2248" stroke="#2c4a80" />
-          <rect x="0" y="0" width="4" height="76" fill="#5aa9ff" />
-          <path d="M16 24l5 5 9-10" fill="none" stroke="#4ade80" strokeWidth="2.2" />
-          <text x="40" y="29" fontSize="13.5" fontWeight="600" fill="#fff">{c.t}</text>
-          <text x="16" y="52" fontSize="10.5" fill="#9fb4d8">{c.d}</text>
-          <rect x="16" y="60" width="132" height="4" fill="#1b3568" />
-          <rect x="16" y="60" width="92" height="4" fill="#5aa9ff" />
+          <rect width="164" height="76" rx="3" fill="rgb(var(--art-card))" stroke="rgb(var(--art-stroke))" />
+          <rect x="0" y="0" width="4" height="76" fill="var(--logo-blue)" />
+          <path d="M16 24l5 5 9-10" fill="none" stroke="#22a559" strokeWidth="2.2" />
+          <text x="40" y="29" fontSize="13.5" fontWeight="600" fill="rgb(var(--art-text))">{c.t}</text>
+          <text x="16" y="52" fontSize="10.5" fill="rgb(var(--art-dim))">{c.d}</text>
+          <rect x="16" y="60" width="132" height="4" fill="rgb(var(--art-track))" />
+          <rect x="16" y="60" width="92" height="4" fill="var(--logo-blue)" />
         </g>
       ))}
     </svg>
