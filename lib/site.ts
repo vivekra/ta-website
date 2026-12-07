@@ -18,12 +18,16 @@ export type Item = { href: string; title: string; text: string; icon: LucideIcon
 
 export const PRODUCTS: (Item & { kind: string; status: string })[] = [
   {
-    href: "/arimalite", title: "ArimaLite", kind: "AI Deployment Platform", status: "Early access", icon: Cpu,
-    text: "Deploy AI models, agents and apps to GPU or CPU compute from one control plane, on your cloud, ours or your own servers.",
+    href: "/arimalite", title: "ArimaLite", kind: "AI Deployment Platform", status: "Early access", icon: Layers,
+    text: "The platform. Deploy apps, APIs and AI services from Git source or a Docker image, on our cloud or your own server. ArimaRun and ArimaPods run on it.",
   },
   {
-    href: "/arimarun", title: "ArimaRun", kind: "Managed Kubernetes and containers", status: "Early access", icon: Boxes,
-    text: "Give it a container image or a Git repo and get a secure URL that scales with traffic. Cloud Run simplicity on Kubernetes you can own.",
+    href: "/arimarun", title: "ArimaRun", kind: "Serverless containers", status: "Early access", icon: Boxes,
+    text: "Bring a container image, pull from a Docker registry or start from our template registry. It runs as a standalone container that scales with traffic, including to zero.",
+  },
+  {
+    href: "/arimapods", title: "ArimaPods", kind: "GPU pods", status: "Coming soon", icon: Cpu,
+    text: "Rent a GPU as a container you control, with SSH, Jupyter or an HTTP endpoint. Built for training, fine-tuning and always-on workloads.",
   },
 ];
 

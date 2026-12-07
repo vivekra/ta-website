@@ -7,7 +7,7 @@ export type Detail = {
   lead: string;
   get: [string, string][]; // [heading, text]
   steps: [string, string][];
-  products: ("arimalite" | "arimarun")[];
+  products: ("arimalite" | "arimarun" | "arimapods")[];
 };
 
 export const SOLUTION_DETAILS: Detail[] = [
@@ -22,7 +22,7 @@ export const SOLUTION_DETAILS: Detail[] = [
       ["Your choice of location", "Run on DigitalQ, a public cloud, your Kubernetes cluster or your own servers."],
     ],
     steps: [["Pick a model", "Choose an open-weight or custom model and the resources it needs."], ["Choose compute", "Select where it should run."], ["Call the endpoint", "Use the endpoint from your app and watch usage from one place."]],
-    products: ["arimalite"],
+    products: ["arimarun", "arimapods"],
   },
   {
     slug: "agents",

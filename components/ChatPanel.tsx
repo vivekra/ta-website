@@ -8,9 +8,9 @@ type Msg = { role: "user" | "assistant"; content: string; local?: boolean };
 const GREETING: Msg = {
   role: "assistant",
   local: true,
-  content: "Hi! I'm Arima AI, TechArima's assistant. Ask me about ArimaLite, ArimaRun or early access, or tell me what you want to deploy and I'll get our team to contact you.",
+  content: "Hi! I'm Arima AI, TechArima's assistant. Ask me about ArimaLite, ArimaRun, ArimaPods or early access, or tell me what you want to deploy and I'll get our team to contact you.",
 };
-const SUGGESTIONS = ["What is ArimaLite?", "What is ArimaRun?", "Where can I run workloads?", "I'd like early access"];
+const SUGGESTIONS = ["What is ArimaLite?", "What is ArimaRun?", "What are ArimaPods?", "I'd like early access"];
 
 export function ChatPanel({ onClose }: { onClose: () => void }) {
   const [msgs, setMsgs] = useState<Msg[]>([GREETING]);

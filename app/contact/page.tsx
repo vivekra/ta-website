@@ -5,13 +5,13 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact: talk to Arima AI",
-  description: "Talk to TechArima's AI voice assistant, chat with it, or email the team about ArimaLite and ArimaRun.",
+  description: "Talk to TechArima's AI voice assistant, chat with it, or email the team about ArimaLite, ArimaRun and ArimaPods.",
   alternates: { canonical: "/contact" },
 };
 
 export default function Contact() {
   const subject = encodeURIComponent("TechArima enquiry");
-  const body = encodeURIComponent("Product (ArimaLite / ArimaRun):\nWhat I want to deploy:\nWhere it should run:\n");
+  const body = encodeURIComponent("Product (ArimaLite / ArimaRun / ArimaPods):\nWhat I want to deploy:\nWhere it should run:\n");
   const card = "card card-hover flex flex-col items-start text-left";
   return (
     <section className="container-x pb-8 pt-20 md:pt-28">
@@ -20,7 +20,7 @@ export default function Contact() {
         Talk to us. <span className="grad-text">Our AI answers first.</span>
       </h1>
       <p className="mt-6 max-w-xl text-[20px] leading-snug text-dim">
-        Arima AI can explain ArimaLite and ArimaRun, answer common questions and pass your details to the team for early access.
+        Arima AI can explain ArimaLite, ArimaRun and ArimaPods, answer common questions and pass your details to the team for early access.
       </p>
 
       <div className="mt-12 grid gap-5 md:grid-cols-3">

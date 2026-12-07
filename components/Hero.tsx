@@ -4,9 +4,9 @@ import { TalkButton } from "./ui";
 import { AgentArt } from "./AgentArt";
 
 const FACTS = [
-  { k: "ArimaLite", v: "AI deployment platform", href: "/arimalite" },
-  { k: "ArimaRun", v: "Managed Kubernetes and containers", href: "/arimarun" },
-  { k: "Runs on", v: "DigitalQ, AWS, Google Cloud, your own servers", href: "/platform/connect" },
+  { k: "ArimaLite", v: "The AI deployment platform", href: "/arimalite" },
+  { k: "ArimaRun", v: "Serverless containers", href: "/arimarun" },
+  { k: "ArimaPods", v: "GPU pods, coming soon", href: "/arimapods" },
 ];
 
 export function Hero() {

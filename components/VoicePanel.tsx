@@ -8,7 +8,7 @@ const VoiceSession = dynamic(() => import("./VoiceSession"), { ssr: false });
 
 const SUGGESTIONS = [
   "What is ArimaLite?",
-  "How is ArimaRun like Cloud Run?",
+  "What are ArimaPods?",
   "Where can my workloads run?",
   "How do I get early access?",
 ];
@@ -53,7 +53,7 @@ export function VoicePanel({ onClose, autoStart = false }: { onClose: () => void
       <div className="flex items-start justify-between">
         <div>
           <p className="font-semibold">Talk to Arima AI</p>
-          <p className="text-sm text-dim">Our AI voice assistant explains ArimaLite and ArimaRun and answers common questions.</p>
+          <p className="text-sm text-dim">Our AI voice assistant explains ArimaLite, ArimaRun and ArimaPods and answers common questions.</p>
         </div>
         <button aria-label="Close voice assistant" onClick={() => { end(); onClose(); }} className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] hover:bg-panel"><X size={16} /></button>
       </div>

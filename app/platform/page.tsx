@@ -14,7 +14,7 @@ export default function Platform() {
       <PageHero
         eyebrow="Platform"
         title={<>One suite for the whole <span className="grad-text">deployment lifecycle.</span></>}
-        text="ArimaLite and ArimaRun share a single control plane. Six capabilities cover everything from first release to day-two operations."
+        text="ArimaLite is the control plane that ArimaRun and ArimaPods run on. Six capabilities cover everything from first release to day-two operations."
       />
       <section className="container-x pb-8">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

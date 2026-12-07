@@ -8,7 +8,7 @@ import { SolutionArt, SOLUTION_ART_SLUGS } from "./SolutionArt";
 /** Shared template for solution and platform detail pages. */
 export function DetailPage({ kind, detail, item, siblings }: { kind: "Solution" | "Platform"; detail: Detail; item: Item; siblings: Item[] }) {
   const base = kind === "Solution" ? "/solutions" : "/platform";
-  const products = PRODUCTS.filter((p) => detail.products.includes(p.href.slice(1) as "arimalite" | "arimarun"));
+  const products = PRODUCTS.filter((p) => detail.products.includes(p.href.slice(1) as "arimalite" | "arimarun" | "arimapods"));
   return (
     <>
       <div className="container-x pt-8">

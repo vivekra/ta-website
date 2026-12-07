@@ -8,7 +8,7 @@ const STEPS: Step[] = [
   { when: "Feb 2022", title: "Arima token launched", text: "We launched the Arima token as part of our blockchain work.", state: "past" },
   { when: "Apr 2022", title: "NFT marketplace in development", text: "We began building an NFT marketplace for creators and businesses.", state: "past" },
   { when: "The shift", title: "AI Deployment Platform", text: "We moved our focus to a bigger, more practical need: putting AI models, agents and applications into production.", state: "paused" },
-  { when: "Now", title: "ArimaLite and ArimaRun", text: "Today we build ArimaLite, our AI deployment platform, and ArimaRun, managed Kubernetes and container deployment. Both are in early access.", state: "now" },
+  { when: "Now", title: "ArimaLite, ArimaRun and ArimaPods", text: "Today we build ArimaLite, our AI deployment platform, with ArimaRun for serverless containers and ArimaPods for GPU pods. ArimaLite and ArimaRun are in early access and ArimaPods is coming soon.", state: "now" },
 ];
 
 const ICON = { past: Check, paused: Rocket, now: Sparkles } as const;

@@ -12,9 +12,10 @@ deployment platform and cloud infrastructure.
 """
 
 PRODUCTS = [
-    ("ArimaLite (AI Deployment Platform, early access)", "Deploys AI models, agents and applications to GPU or CPU compute from one control plane. It targets compute on DigitalQ (an infrastructure partner), public clouds such as AWS and Google Cloud, a customer's own Kubernetes cluster, or a customer's own servers."),
-    ("ArimaRun (managed Kubernetes and container deployment, early access)", "Takes a container image or a Git repository and gives an HTTPS service that autoscales, including to zero, with revisions, rollbacks, traffic splitting, custom domains and secrets. It works like Google Cloud Run but runs on Kubernetes that can be managed for the customer or attached from their own cluster."),
-    ("Platform", "Both products share one control plane covering deploy, serve, scale, connect, observe, and secure and govern."),
+    ("ArimaLite (AI Deployment Platform, early access)", "The platform, similar to Render. Customers deploy web apps, APIs and AI services (for example Node.js, Express and Python) from Git source code or a Docker image, either on TechArima's cloud or on their own server by installing one agent. It adds SSL, logs, monitoring and backups. Customers can optionally list idle GPUs they own as a host. ArimaRun and ArimaPods run on ArimaLite. It can target compute on DigitalQ (an infrastructure partner), public clouds such as AWS and Google Cloud, a customer's own Kubernetes cluster, or their own servers."),
+    ("ArimaRun (serverless containers, early access)", "Runs a container as a standalone serverless service. Customers bring their own container image, pull one from a Docker registry, or start from the template registry. It gives an HTTPS URL that autoscales, including to zero, with revisions, rollbacks, traffic splitting, custom domains and secrets. If a node fails the workload restarts on another node. It can run a model server in a container and expose an OpenAI-compatible endpoint. Billed by usage with no long-term commitment."),
+    ("ArimaPods (GPU pods, coming soon)", "Rent a GPU as a container the customer controls, similar to RunPod pods. The customer picks a GPU and a Docker image or template and gets a pod with SSH, Jupyter or an HTTP endpoint, with optional persistent volumes. Spot capacity is cheaper but can be reclaimed, and dedicated capacity is for production. Indicative GPUs planned: H200, H100 and A100 (80 GB and above), L40S and RTX A6000 (48 GB), RTX 4090, RTX 3090 and L4 (24 GB). Availability depends on supply and rates are shared on request. It is best for training, fine-tuning, notebooks and always-on model serving, while ArimaRun suits spiky traffic."),
+    ("Platform", "ArimaLite is the control plane covering deploy, serve, scale, connect, observe, and secure and govern. ArimaRun and ArimaPods are the two ways to run workloads on it."),
     ("Solutions", "AI model hosting, AI agents and voice, private AI, apps and SaaS, platform teams on Kubernetes, and startups and SMEs."),
 ]
 
@@ -24,10 +25,11 @@ PRICING_NOTE = (
 )
 
 FAQS = [
-    ("Are the products available now?", "ArimaLite and ArimaRun are in early access. The team is onboarding early users, and the caller can request access on the Contact page."),
-    ("What is the difference between ArimaLite and ArimaRun?", "ArimaLite is for deploying AI models, agents and AI apps. ArimaRun is for deploying containers and applications, similar to Google Cloud Run, on managed Kubernetes."),
+    ("Are the products available now?", "ArimaLite and ArimaRun are in early access and ArimaPods is coming soon. The team is onboarding early users, and the caller can request access on the Contact page."),
+    ("What is the difference between ArimaLite, ArimaRun and ArimaPods?", "ArimaLite is the platform where customers deploy apps and AI services from Git or a Docker image. ArimaRun runs them as serverless containers that scale to zero. ArimaPods rents GPUs as containers for training and always-on work, and is coming soon."),
     ("Where can workloads run?", "On DigitalQ, public clouds such as AWS and Google Cloud, the customer's own Kubernetes cluster, or the customer's own servers."),
     ("What does Innovate the future mean?", "It is the company's working rule: take the next wave of technology, such as AI, GPUs and cloud-native systems, and make it usable now."),
+    ("Which product do I use to host an AI model?", "For a model behind an API with spiky traffic, use ArimaRun with a model-server container. For constant traffic, training or fine-tuning, use ArimaPods when it launches. To host on your own server, use ArimaLite."),
     ("How do I get access or talk to a person?", "Use the Contact page, or I can take your name and phone or email and ask the team to call you back."),
 ]
 

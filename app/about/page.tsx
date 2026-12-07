@@ -17,7 +17,7 @@ export default function About() {
           A future technology company, <span className="grad-text">building in the open</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-dim">
-          TechArima builds infrastructure software that makes new technology practical. Today that means ArimaLite for AI deployment and ArimaRun for containers and Kubernetes.
+          TechArima builds infrastructure software that makes new technology practical. Today that means ArimaLite, our deployment platform, with ArimaRun for serverless containers and ArimaPods for GPU pods.
         </p>
       </section>
 

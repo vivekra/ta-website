@@ -31,7 +31,7 @@ export function Header() {
         <nav className="hidden md:block" aria-label="Main">
           <ul className="flex items-center gap-1">
             <NavDrop label="Products" width="w-[600px]">
-              <div className="grid grid-cols-2 gap-1">
+              <div className="grid grid-cols-1 gap-1">
                 {PRODUCTS.map((p) => (
                   <MenuItem key={p.href} i={p} sub={p.kind} />
                 ))}

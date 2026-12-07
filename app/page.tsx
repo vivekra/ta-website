@@ -35,15 +35,15 @@ export default function Home() {
         </div>
       </section>
 
-      <Section eyebrow="Products" title="Every AI workload. One platform." intro="Two AI-ready products, ArimaLite and ArimaRun, share one control plane. Choose what fits the workload and run it anywhere.">
-        <div className="grid gap-5 md:grid-cols-2">
+      <Section eyebrow="Products" title="Every AI workload. One platform." intro="ArimaLite is the platform. ArimaRun and ArimaPods are the ways to run on it: serverless containers and GPU pods. Choose what fits the workload.">
+        <div className="grid gap-5 md:grid-cols-3">
           {PRODUCTS.map((p) => (
-            <Link key={p.href} href={p.href} className="card card-hover group flex flex-col !p-9">
+            <Link key={p.href} href={p.href} className="card card-hover group flex flex-col !p-8">
               <div className="flex items-center justify-between">
                 <IconBox icon={p.icon} />
                 <Badge>{p.status}</Badge>
               </div>
-              <h3 className="mt-8 text-[32px] font-semibold tracking-[-0.025em]">{p.title}</h3>
+              <h3 className="mt-8 text-[30px] font-semibold tracking-[-0.025em]">{p.title}</h3>
               <p className="mt-1 text-[15px] font-medium text-brand-text">{p.kind}</p>
               <p className="mt-4 flex-1 text-[17px] leading-snug text-dim">{p.text}</p>
               <span className="link-arrow mt-8">Learn more <ArrowRight size={14} className="transition group-hover:translate-x-1" /></span>
@@ -89,7 +89,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <CtaBand title="Build on what comes next." text="ArimaLite and ArimaRun are in early access. Tell us what you want to deploy and we will get you set up." />
+      <CtaBand title="Build on what comes next." text="ArimaLite and ArimaRun are in early access and ArimaPods is coming soon. Tell us what you want to deploy and we will get you set up." />
     </>
   );
 }

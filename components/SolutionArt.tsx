@@ -16,14 +16,14 @@ type Scene = {
 
 const SCENES: Record<string, Scene> = {
   models: {
-    aria: "Apps call one endpoint on ArimaLite, which serves models on GPU and CPU across DigitalQ, cloud and your own servers",
+    aria: "Apps call one endpoint on ArimaRun, which serves models on GPU and CPU across DigitalQ, cloud and your own servers",
     leftLabel: "YOUR APPS", left: [{ t: "Web app", s: "POST /v1/chat" }, { t: "Mobile app", s: "POST /v1/chat" }, { t: "Agent", s: "POST /v1/chat" }],
     hub: { t: "One endpoint", s: "OpenAI-compatible", f: ["Route", "Scale", "Observe"] },
     rightLabel: "MODELS", right: [{ t: "Open-weight model", s: "GPU replicas, autoscaled" }, { t: "Custom model", s: "GPU replicas, autoscaled" }, { t: "Small model", s: "CPU replicas, autoscaled" }],
     footLabel: "RUNS ON COMPUTE YOU CHOOSE", chips: ["DigitalQ", "Cloud", "Your servers"],
   },
   agents: {
-    aria: "Callers reach always-on voice, chat and workflow agents that ArimaLite runs and restarts as managed services",
+    aria: "Callers reach always-on voice, chat and workflow agents that ArimaRun runs and restarts as managed services",
     leftLabel: "YOUR CALLERS", left: [{ t: "Phone", s: "live voice call" }, { t: "Web chat", s: "site visitors" }, { t: "Your app", s: "API request" }],
     hub: { t: "Always on", s: "Managed agent runtime", f: ["Run", "Restart", "Observe"] },
     rightLabel: "AGENTS", right: [{ t: "Voice agent", s: "answers in real time" }, { t: "Chat agent", s: "answers in your tone" }, { t: "Workflow agent", s: "hands work to tools" }],
