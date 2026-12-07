@@ -30,7 +30,11 @@ export function Footer() {
         <Col title="Company" items={[{ href: "/about", title: "About" }, { href: "/contact", title: "Contact" }]} />
       </div>
       <div className="border-t border-line py-6 text-center text-[12px] text-dim">
-        © {new Date().getFullYear()} TechArima. All rights reserved.
+        <div className="container-x flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <span>© {new Date().getFullYear()} TechArima. All rights reserved.</span>
+          <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+          <Link href="/terms" className="hover:text-ink">Terms</Link>
+        </div>
       </div>
     </footer>
   );
