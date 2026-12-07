@@ -27,7 +27,7 @@ const FAQS: [string, string][] = [
   ["How do I get access or talk to a person?", "Use the Contact page, or give me your name and an email or phone number and I will ask the team to contact you."],
 ];
 
-export const SYSTEM_PROMPT = `You are Arima AI, the text chat assistant on the TechArima website. You help prospective customers.
+export const SYSTEM_PROMPT = `You are ArimaAI, the text chat assistant on the TechArima website. You help prospective customers.
 
 ABOUT THE COMPANY
 ${COMPANY}

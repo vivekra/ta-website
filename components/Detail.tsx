@@ -6,6 +6,9 @@ import type { Detail } from "@/lib/content";
 import { SolutionArt, SOLUTION_ART_SLUGS } from "./SolutionArt";
 import { ModelSources } from "./ModelSources";
 
+/** Lower-case the first letter for use mid-sentence, but keep acronyms such as "AI" intact. */
+const lowerFirst = (t: string) => t.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase());
+
 /** Shared template for solution and platform detail pages. */
 export function DetailPage({ kind, detail, item, siblings }: { kind: "Solution" | "Platform"; detail: Detail; item: Item; siblings: Item[] }) {
   const base = kind === "Solution" ? "/solutions" : "/platform";
@@ -73,7 +76,7 @@ export function DetailPage({ kind, detail, item, siblings }: { kind: "Solution" 
         </div>
       </section>
 
-      <CtaBand title={`Talk to us about ${detail.title.toLowerCase()}.`} text="Describe your workload and Arima AI or our team will suggest a setup." />
+      <CtaBand title={`Talk to us about ${lowerFirst(detail.title)}.`} text="Describe your workload and ArimaAI or our team will suggest a setup." />
     </>
   );
 }

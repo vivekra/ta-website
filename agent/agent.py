@@ -69,7 +69,7 @@ async def entrypoint(ctx: JobContext) -> None:
     )
     await session.start(room=ctx.room, agent=TechArimaAssistant())
     await session.generate_reply(
-        instructions="Greet the visitor warmly in one sentence, say you are Arima AI, TechArima's AI assistant, "
+        instructions="Greet the visitor warmly in one sentence, say you are ArimaAI, TechArima's AI assistant, "
         "and ask what they would like to know about ArimaLite, ArimaRun or early access."
     )
 

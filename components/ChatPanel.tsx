@@ -8,7 +8,7 @@ type Msg = { role: "user" | "assistant"; content: string; local?: boolean };
 const GREETING: Msg = {
   role: "assistant",
   local: true,
-  content: "Hi! I'm Arima AI, TechArima's assistant. Ask me about ArimaLite, ArimaRun, ArimaPods or early access, or tell me what you want to deploy and I'll get our team to contact you.",
+  content: "Hi! I'm ArimaAI, TechArima's assistant. Ask me about ArimaLite, ArimaRun, ArimaPods or early access, or tell me what you want to deploy and I'll get our team to contact you.",
 };
 const SUGGESTIONS = ["What is ArimaLite?", "What is ArimaRun?", "What are ArimaPods?", "I'd like early access"];
 
@@ -45,10 +45,10 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div role="dialog" aria-label="Chat with Arima AI" className="flex h-[30rem] max-h-[75vh] w-[min(24rem,calc(100vw-2rem))] animate-rise flex-col overflow-hidden rounded-2xl border border-line bg-bg shadow-2xl">
+    <div role="dialog" aria-label="Chat with ArimaAI" className="flex h-[30rem] max-h-[75vh] w-[min(24rem,calc(100vw-2rem))] animate-rise flex-col overflow-hidden rounded-2xl border border-line bg-bg shadow-2xl">
       <div className="flex items-start justify-between border-b border-line bg-panel p-4">
         <div>
-          <p className="font-semibold">Chat with Arima AI</p>
+          <p className="font-semibold">Chat with ArimaAI</p>
           <p className="text-xs text-dim">AI assistant. Don’t share passwords or payment details.</p>
         </div>
         <button aria-label="Close chat" onClick={onClose} className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] hover:bg-bg"><X size={16} /></button>

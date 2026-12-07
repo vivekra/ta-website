@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How TechArima collects, uses and protects information on techarima.com and through the Arima AI assistant.",
+  description: "How TechArima collects, uses and protects information on techarima.com and through the ArimaAI assistant.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -18,9 +18,9 @@ const SECTIONS: LegalSection[] = [
     ],
   },
   {
-    h: "Arima AI chat and voice",
+    h: "ArimaAI chat and voice",
     body: [
-      "Arima AI is an AI assistant. Text chat messages are processed by an AI service to produce replies. Voice conversations run through a real-time voice service, which handles your microphone audio during the call.",
+      "ArimaAI is an AI assistant. Text chat messages are processed by an AI service to produce replies. Voice conversations run through a real-time voice service, which handles your microphone audio during the call.",
       "Please do not share passwords, card numbers or other sensitive data with the assistant. If you ask for a callback, the name and the email or phone number you give are passed to the TechArima team so they can contact you.",
     ],
   },
@@ -61,7 +61,7 @@ export default function Privacy() {
     <LegalPage
       eyebrow="Legal"
       title="Privacy Policy"
-      intro="What we collect when you use techarima.com or talk to Arima AI, and how we handle it."
+      intro="What we collect when you use techarima.com or talk to ArimaAI, and how we handle it."
       sections={SECTIONS}
     />
   );

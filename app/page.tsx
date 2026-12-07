@@ -20,7 +20,7 @@ export default function Home() {
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {[
             [Workflow, "Automate", "Deploy, scale and roll back with one flow instead of manual steps."],
-            [Bot, "AI assistance", "Models, agents and assistants run as managed services, and Arima AI helps you get started."],
+            [Bot, "AI assistance", "Models, agents and assistants run as managed services, and ArimaAI helps you get started."],
             [Globe, "Your world, your compute", "Run on DigitalQ, public clouds, your Kubernetes cluster or your own servers."],
           ].map(([Icon, t, d]) => {
             const I = Icon as typeof Workflow;

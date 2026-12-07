@@ -43,7 +43,7 @@ const SECTIONS: LegalSection[] = [
   {
     h: "AI assistant",
     body: [
-      "Arima AI is an AI assistant and can make mistakes. Its answers are general information about TechArima and its products, not a contract, quote or commitment. Please confirm important details with the TechArima team.",
+      "ArimaAI is an AI assistant and can make mistakes. Its answers are general information about TechArima and its products, not a contract, quote or commitment. Please confirm important details with the TechArima team.",
     ],
   },
   {

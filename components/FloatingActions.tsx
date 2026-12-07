@@ -5,7 +5,7 @@ import { ArrowUp, FileText, MessageCircle, MessageSquare, Mic, X } from "lucide-
 import { ChatPanel } from "./ChatPanel";
 import { VoicePanel } from "./VoicePanel";
 
-/** One launcher for chat and voice (Arima AI), plus back-to-top. Other components can open it with
+/** One launcher for chat and voice (ArimaAI), plus back-to-top. Other components can open it with
  *  window.dispatchEvent(new Event("ta:open-chat" | "ta:open-voice")). */
 export function FloatingActions() {
   const [open, setOpen] = useState(false);
@@ -40,11 +40,11 @@ export function FloatingActions() {
       {chat && <ChatPanel onClose={() => setChat(false)} />}
       {open && !voice && !chat && (
         <div role="dialog" aria-label="Help" className="w-72 animate-rise rounded-[4px] border border-line bg-bg p-4 shadow-lg">
-          <p className="font-semibold">Hi, I’m Arima AI</p>
+          <p className="font-semibold">Hi, I’m ArimaAI</p>
           <p className="mt-1 text-sm text-dim">How can I help?</p>
           <ul className="mt-3 space-y-1">
-            <li><button onClick={() => { setChat(true); setVoice(false); setOpen(false); }} className={`${row} bg-brand/10 font-semibold`}><MessageSquare size={16} className="text-brand-text" aria-hidden /> Chat with Arima AI</button></li>
-            <li><button onClick={() => { setVoiceAuto(false); setVoice(true); setChat(false); setOpen(false); }} className={`${row} bg-brand/10 font-semibold`}><Mic size={16} className="text-brand-text" aria-hidden /> Talk to Arima AI</button></li>
+            <li><button onClick={() => { setChat(true); setVoice(false); setOpen(false); }} className={`${row} bg-brand/10 font-semibold`}><MessageSquare size={16} className="text-brand-text" aria-hidden /> Chat with ArimaAI</button></li>
+            <li><button onClick={() => { setVoiceAuto(false); setVoice(true); setChat(false); setOpen(false); }} className={`${row} bg-brand/10 font-semibold`}><Mic size={16} className="text-brand-text" aria-hidden /> Talk to ArimaAI</button></li>
             <li><Link href="/contact" onClick={() => setOpen(false)} className={row}><FileText size={16} className="text-brand-text" aria-hidden /> Request early access</Link></li>
           </ul>
         </div>

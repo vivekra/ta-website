@@ -52,7 +52,7 @@ export function VoicePanel({ onClose, autoStart = false }: { onClose: () => void
     <div role="dialog" aria-label="Voice assistant" className="w-[min(20rem,calc(100vw-2rem))] animate-rise rounded-2xl border border-line bg-bg p-5 shadow-2xl">
       <div className="flex items-start justify-between">
         <div>
-          <p className="font-semibold">Talk to Arima AI</p>
+          <p className="font-semibold">Talk to ArimaAI</p>
           <p className="text-sm text-dim">Our AI voice assistant explains ArimaLite, ArimaRun and ArimaPods and answers common questions.</p>
         </div>
         <button aria-label="Close voice assistant" onClick={() => { end(); onClose(); }} className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] hover:bg-panel"><X size={16} /></button>

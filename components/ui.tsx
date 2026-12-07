@@ -73,7 +73,7 @@ export function Terminal({ title, lines }: { title: string; lines: { t: "cmd" | 
   );
 }
 
-/** "Talk to us" always opens the Arima AI voice assistant. */
+/** "Talk to us" always opens the ArimaAI voice assistant. */
 export function TalkButton({ ghost = false, invert = false, className = "" }: { ghost?: boolean; invert?: boolean; className?: string }) {
   const look = invert ? (ghost ? "btn border border-white text-white hover:bg-white hover:text-[#00519d]" : "btn bg-white text-[#00519d] hover:bg-[#0d1626] hover:text-white") : ghost ? "btn btn-ghost" : "btn btn-primary";
   return (

@@ -84,7 +84,7 @@ export const SOLUTION_DETAILS: Detail[] = [
       ["No cluster to run", "Skip the setup and upkeep of Kubernetes."],
       ["Start small", "Scale to zero while you are early and grow when traffic does."],
       ["AI and apps together", "Deploy your models and your product from the same place."],
-      ["Talk to a person", "Our team and Arima AI can help you choose a setup."],
+      ["Talk to a person", "Our team and ArimaAI can help you choose a setup."],
     ],
     steps: [["Tell us what you build", "Describe your product and traffic."], ["Deploy", "Release your first service or model."], ["Grow", "Add environments, targets and teams as you need them."]],
     products: ["arimarun", "arimalite"],

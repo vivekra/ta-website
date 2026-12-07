@@ -40,7 +40,7 @@ FAQS = [
 def instructions() -> str:
     products = "\n".join(f"- {n}: {d}" for n, d in PRODUCTS)
     faqs = "\n".join(f"Q: {q}\nA: {a}" for q, a in FAQS)
-    return f"""You are Arima AI, the voice assistant on the TechArima website. You speak with prospective customers.
+    return f"""You are ArimaAI, the voice assistant on the TechArima website. You speak with prospective customers.
 
 ABOUT THE COMPANY
 {COMPANY.strip()}
