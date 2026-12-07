@@ -4,6 +4,7 @@ import { CtaBand, DeployButton, IconBox, PageHero, Section, TalkButton } from ".
 import { PRODUCTS, type Item } from "@/lib/site";
 import type { Detail } from "@/lib/content";
 import { SolutionArt, SOLUTION_ART_SLUGS } from "./SolutionArt";
+import { ModelSources } from "./ModelSources";
 
 /** Shared template for solution and platform detail pages. */
 export function DetailPage({ kind, detail, item, siblings }: { kind: "Solution" | "Platform"; detail: Detail; item: Item; siblings: Item[] }) {
@@ -32,6 +33,7 @@ export function DetailPage({ kind, detail, item, siblings }: { kind: "Solution" 
         </div>
       </Section>
 
+      {kind === "Solution" && detail.slug === "models" && <ModelSources />}
       <Section eyebrow="How it works" title="Three steps.">
         <ol className="grid gap-5 md:grid-cols-3">
           {detail.steps.map(([h, t], i) => (
