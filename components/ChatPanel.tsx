@@ -10,7 +10,7 @@ const GREETING: Msg = {
   local: true,
   content: "Hi! I'm ArimaAI, TechArima's assistant. Ask me about ArimaLite, ArimaRun, ArimaPods or early access, or tell me what you want to deploy and I'll get our team to contact you.",
 };
-const SUGGESTIONS = ["What is ArimaLite?", "What is ArimaRun?", "What are ArimaPods?", "I'd like early access"];
+const SUGGESTIONS = ["What is ArimaLite?", "What is ArimaRun?", "What are ArimaPods?", "Where do I get a model to host?", "I'd like early access"];
 
 export function ChatPanel({ onClose }: { onClose: () => void }) {
   const [msgs, setMsgs] = useState<Msg[]>([GREETING]);
