@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { CtaBand, Section } from "@/components/ui";
+import { Bot, MessageSquare, Mic } from "lucide-react";
+import { CtaBand, IconBox, Section } from "@/components/ui";
+import { OpenAssistantButton } from "@/components/OpenAssistantButton";
 import { Timeline } from "@/components/Timeline";
 
 export const metadata: Metadata = {
@@ -35,6 +37,27 @@ export default function About() {
         <p className="mt-6 max-w-3xl text-dim">
           Put together, it is a promise and a job description: we take what is coming next and make it usable now. It is a verb, so it is something we do daily rather than a claim about who we are.
         </p>
+      </Section>
+
+      <Section eyebrow="ArimaAI" title="Meet ArimaAI, our AI assistant." intro="ArimaAI is TechArima's assistant, on chat and voice. It explains ArimaLite, ArimaRun and ArimaPods, answers common questions, and passes your details to the team when you want early access or a conversation.">
+        <div className="grid gap-5 md:grid-cols-3">
+          <div className="card">
+            <IconBox icon={Bot} />
+            <h3 className="mt-5 text-[19px] font-semibold tracking-tight">Answers from what we publish</h3>
+            <p className="mt-2 text-[15px] text-dim">It answers only from approved information about our products. If it is not sure, it says so and offers to have the team follow up.</p>
+          </div>
+          <OpenAssistantButton kind="voice" className="card card-hover flex flex-col items-start text-left">
+            <IconBox icon={Mic} />
+            <span className="mt-5 text-[19px] font-semibold tracking-tight">Talk to ArimaAI</span>
+            <span className="mt-2 text-[15px] text-dim">Speak with the voice assistant. It uses your microphone.</span>
+          </OpenAssistantButton>
+          <OpenAssistantButton kind="chat" className="card card-hover flex flex-col items-start text-left">
+            <IconBox icon={MessageSquare} />
+            <span className="mt-5 text-[19px] font-semibold tracking-tight">Chat with ArimaAI</span>
+            <span className="mt-2 text-[15px] text-dim">Prefer typing? Ask anything or request a callback.</span>
+          </OpenAssistantButton>
+        </div>
+        <p className="mt-6 max-w-3xl text-[14px] text-dim">ArimaAI is an AI assistant and can make mistakes. Please do not share passwords or payment details.</p>
       </Section>
 
       <Section eyebrow="Our journey" title="From blockchain to AI infrastructure." intro="We began in blockchain in 2020 and have since moved to an AI deployment platform.">
