@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MessageSquare, Mic } from "lucide-react";
+import { Check, Mail, MessageSquare, Mic } from "lucide-react";
 import { OpenAssistantButton } from "@/components/OpenAssistantButton";
 import { SITE } from "@/lib/site";
 
@@ -39,6 +39,22 @@ export default function Contact() {
           <span className="mt-5 text-[19px] font-semibold">Email the team</span>
           <span className="mt-2 text-[15px] text-dim">{SITE.email}</span>
         </a>
+      </div>
+
+      <div className="mt-14 border-t border-line pt-10">
+        <p className="eyebrow">Ask ArimaAI</p>
+        <h2 className="mt-3 max-w-2xl text-[28px] font-semibold tracking-tight md:text-[36px]">What ArimaAI can help with.</h2>
+        <ul className="mt-6 grid gap-x-10 gap-y-3 text-[16px] text-dim md:grid-cols-2">
+          {[
+            "What ArimaLite, ArimaRun and ArimaPods do, and which one fits your workload",
+            "Hosting an AI model, and where to get a model (catalog, Hugging Face, your own weights)",
+            "Where your apps and models can run",
+            "Early access: ArimaAI takes your name and email or phone and asks the team to contact you",
+          ].map((t) => (
+            <li key={t} className="flex gap-3 border-t border-line pt-3"><Check size={18} className="mt-0.5 shrink-0 text-brand-text" aria-hidden />{t}</li>
+          ))}
+        </ul>
+        <p className="mt-6 max-w-2xl text-[14px] text-dim">ArimaAI is an AI assistant and can make mistakes. Please do not share passwords or payment details. The team confirms anything important.</p>
       </div>
     </section>
   );
