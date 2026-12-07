@@ -9,6 +9,7 @@ const VoiceSession = dynamic(() => import("./VoiceSession"), { ssr: false });
 const SUGGESTIONS = [
   "What is ArimaLite?",
   "What are ArimaPods?",
+  "Where do I get a model to host?",
   "Where can my workloads run?",
   "How do I get early access?",
 ];
