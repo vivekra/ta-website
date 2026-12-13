@@ -42,7 +42,7 @@ export const SUITE: Item[] = [
   { href: "/platform/deploy", title: "Deploy", icon: Rocket, text: "Release from a container image, Git repo or model registry with one command." },
   { href: "/platform/serve", title: "Serve", icon: Cpu, text: "GPU and CPU inference endpoints with OpenAI-compatible APIs." },
   { href: "/platform/scale", title: "Scale", icon: Gauge, text: "Autoscale with demand, scale to zero and schedule GPUs efficiently." },
-  { href: "/platform/connect", title: "Connect", icon: Cable, text: "Target public clouds, partner clouds such as DigitalQ, your Kubernetes cluster or your own servers." },
+  { href: "/platform/connect", title: "Connect", icon: Cable, text: "Target public clouds, partner clouds, your Kubernetes cluster or your own servers." },
   { href: "/platform/observe", title: "Observe", icon: Eye, text: "Logs, metrics, latency and cost in one view." },
   { href: "/platform/secure", title: "Secure and govern", icon: Lock, text: "Secrets, private networking, access control, versions and rollbacks." },
 ];

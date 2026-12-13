@@ -19,7 +19,7 @@ export const SOLUTION_DETAILS: Detail[] = [
       ["GPU and CPU serving", "Run models on GPU or CPU targets depending on size and latency needs."],
       ["API your apps can call", "OpenAI-compatible endpoints so existing clients and SDKs keep working."],
       ["Scale with demand", "Add replicas under load and scale down, including to zero, when idle."],
-      ["Your choice of location", "Run on a public cloud, a partner cloud such as DigitalQ, your Kubernetes cluster or your own servers."],
+      ["Your choice of location", "Run on a public cloud, a partner cloud, your Kubernetes cluster or your own servers."],
     ],
     steps: [["Pick a model", "Choose an open-weight or custom model and the resources it needs."], ["Choose compute", "Select where it should run."], ["Call the endpoint", "Use the endpoint from your app and watch usage from one place."]],
     products: ["arimarun", "arimapods"],
@@ -134,10 +134,10 @@ export const SUITE_DETAILS: Detail[] = [
   {
     slug: "connect",
     title: "Connect",
-    lead: "Target public clouds such as AWS and Google Cloud, partner clouds such as DigitalQ, your Kubernetes cluster or your own servers. No single provider is required.",
+    lead: "Target public clouds such as AWS and Google Cloud, partner clouds, your Kubernetes cluster or your own servers. No single provider is required.",
     get: [
       ["Public clouds", "AWS, Google Cloud and other providers."],
-      ["Partner clouds", "Cloud and GPU compute from alliance providers such as DigitalQ."],
+      ["Partner clouds", "Cloud and GPU compute from our alliance cloud providers."],
       ["Your cluster", "Attach an existing Kubernetes cluster."],
       ["Your servers", "Bring your own server with a lightweight agent."],
     ],

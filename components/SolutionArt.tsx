@@ -41,7 +41,7 @@ const SCENES: Record<string, Scene> = {
     leftLabel: "YOUR USERS", left: [{ t: "Browser", s: "web traffic" }, { t: "Mobile app", s: "API traffic" }, { t: "Partner API", s: "service calls" }],
     hub: { t: "ArimaRun", s: "Containers, no cluster", f: ["Build", "Deploy", "Scale"] },
     rightLabel: "YOUR PRODUCT", right: [{ t: "Web app", s: "scales with traffic" }, { t: "API service", s: "scales to zero when idle" }, { t: "Background worker", s: "runs jobs on demand" }],
-    footLabel: "RUNS ON", chips: ["AWS", "Google Cloud", "DigitalQ"],
+    footLabel: "RUNS ON", chips: ["AWS", "Google Cloud", "Partner clouds"],
   },
   "platform-teams": {
     aria: "Several teams deploy through one platform with shared policy and access, into dev, staging and production environments",
