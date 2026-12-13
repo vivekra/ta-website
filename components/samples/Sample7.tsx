@@ -11,15 +11,15 @@ import { HeroBlock, HonestyNote, StatusTag, type Status } from "./shared";
 
 const LIFECYCLE: { icon: typeof Rocket; stage: string; product: string; text: string; s: Status }[] = [
   { icon: FlaskConical, stage: "Experiment", product: "ArimaPods", text: "A GPU as a container you control, with SSH, Jupyter or an HTTP port.", s: "Planned" },
-  { icon: Rocket, stage: "Deploy", product: "ArimaLite", text: "Ship a model or an app from Hugging Face, Git or an image to the target you choose.", s: "Early access" },
-  { icon: TrendingUp, stage: "Scale", product: "ArimaRun", text: "Serverless containers that scale with traffic and down to zero.", s: "Early access" },
+  { icon: Rocket, stage: "Deploy", product: "ArimaLite", text: "Ship an app from Git or a container image to the target you choose. Models from Hugging Face are next.", s: "Early access" },
+  { icon: TrendingUp, stage: "Scale", product: "ArimaRun", text: "Serverless containers that scale with traffic and down to zero.", s: "Planned" },
 ];
 
 const FLOW: [string, string, Status][] = [
   ["Connect", "Add your own GPU server with one agent, or use capacity we run.", "Early access"],
-  ["Build", "Bring a container image, a Git repo or a model ID. We build and package it.", "Early access"],
-  ["Deploy", "Get an HTTPS, OpenAI-compatible endpoint with revisions and rollback.", "Early access"],
-  ["Scale", "Autoscale under load, scale to zero when idle, watch logs as it runs.", "Early access"],
+  ["Build", "Bring a container image or a Git repo. We build and package it.", "Early access"],
+  ["Deploy", "Get an HTTPS endpoint with revisions and rollback.", "Early access"],
+  ["Scale", "Autoscale under load and scale to zero when idle.", "Planned"],
 ];
 
 const USES: { icon: typeof Bot; t: string; d: string; via: string }[] = [
@@ -47,7 +47,7 @@ const GPUS = [
 const FAQ = [
   ["Is ArimaLite a GPU cloud?", "No. It is a control plane. It deploys your apps and models onto GPUs and servers you choose, including your own. We also run capacity if you do not have any."],
   ["Can I use the GPU servers I already have?", "Yes. Install one agent on a Linux server with an NVIDIA GPU and Docker. It connects out to ArimaLite, so you do not open inbound ports."],
-  ["What can I use today?", "Deploying apps and models to your own servers or our capacity, vLLM and Ollama runtimes, OpenAI-compatible endpoints and autoscaling are in early access. GPU monitoring, Kubernetes targets and ArimaPods are planned."],
+  ["What can I use today?", "Deploying apps and containers to your own servers or our capacity is in early access. Model serving with vLLM and Ollama, OpenAI-compatible endpoints, autoscaling, GPU monitoring and ArimaPods are planned, and we are building them with our pilot teams."],
   ["Is it production ready?", "We are in early access with pilot teams. We do not offer an SLA or hold SOC 2 or ISO 27001 yet, and we will say so plainly until we do."],
 ];
 

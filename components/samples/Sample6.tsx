@@ -13,11 +13,11 @@ import { HeroBlock, HonestyNote, StatusTag, type Status } from "./shared";
 
 /** One request, everything it sets in motion. */
 const CHAIN: { icon: typeof Rocket; t: string; d: string; s: Status }[] = [
-  { icon: Library, t: "Fetch the model", d: "Pull weights from Hugging Face or your storage, with your access token kept as a secret.", s: "Early access" },
-  { icon: Cpu, t: "Find a GPU", d: "Place it on a GPU server with enough memory for the model.", s: "Early access" },
-  { icon: Server, t: "Start a runtime", d: "Launch vLLM or Ollama with sensible settings for that model.", s: "Early access" },
-  { icon: Lock, t: "Expose it safely", d: "An HTTPS endpoint with TLS and an API key, OpenAI-compatible.", s: "Early access" },
-  { icon: Network, t: "Scale it", d: "Add replicas under load and scale to zero when idle.", s: "Early access" },
+  { icon: Library, t: "Fetch the model", d: "Pull weights from Hugging Face or your storage, with your access token kept as a secret.", s: "Planned" },
+  { icon: Cpu, t: "Find a GPU", d: "Place it on a GPU server with enough memory for the model.", s: "Planned" },
+  { icon: Server, t: "Start a runtime", d: "Launch vLLM or Ollama with sensible settings for that model.", s: "Planned" },
+  { icon: Lock, t: "Expose it safely", d: "An HTTPS endpoint with TLS and an API key, OpenAI-compatible.", s: "Planned" },
+  { icon: Network, t: "Scale it", d: "Add replicas under load and scale to zero when idle.", s: "Planned" },
   { icon: ScrollText, t: "Watch it", d: "Logs now. Tokens/sec, time to first token and GPU use next.", s: "Planned" },
   { icon: Undo2, t: "Roll it back", d: "Every deployment is a revision you can return to.", s: "Early access" },
   { icon: KeyRound, t: "Control access", d: "Who can deploy, to which environment, with a record of it.", s: "Planned" },

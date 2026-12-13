@@ -11,7 +11,7 @@ const SCREENS: { id: string; icon: typeof Rocket; title: string; status: Status;
     cols: ["Service", "Target", "State"], rows: [["web-shop", "Your server · eu-1", "Live"], ["orders-api", "Managed", "Live"], ["chat-model", "GPU server · gpu-2", "Deploying"]] },
   { id: "deploy", icon: Rocket, title: "Deployment center", status: "Early access", what: "Git or image source, build history, release status, logs, revisions and rollback.",
     cols: ["Revision", "Source", "Result"], rows: [["r42", "main @ 9f1c2a", "Live"], ["r41", "main @ 77ab10", "Rolled back"], ["r40", "image 1.4.2", "Superseded"]] },
-  { id: "models", icon: Library, title: "AI model center", status: "Early access", what: "Model source, serving runtime, endpoint status and configuration.",
+  { id: "models", icon: Library, title: "AI model center", status: "Planned", what: "Model source, serving runtime, endpoint status and configuration.",
     cols: ["Model", "Runtime", "Endpoint"], rows: [["Llama 3.1 8B Instruct", "vLLM", "/v1/chat/completions"], ["Qwen2.5 7B", "Ollama", "/v1/chat/completions"], ["Your fine-tune", "Your image", "/v1/completions"]] },
   { id: "gpu", icon: Cpu, title: "GPU monitoring", status: "Planned", what: "GPU model, allocation, utilization, memory and which workload uses it.",
     cols: ["GPU", "Workload", "Utilization"], rows: [["L40S #0", "chat-model", "71%"], ["L40S #1", "embeddings", "38%"], ["RTX 4090 #0", "idle", "0%"]] },

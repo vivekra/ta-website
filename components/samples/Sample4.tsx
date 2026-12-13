@@ -22,9 +22,9 @@ const CONTROLS: { icon: typeof Lock; area: string; what: string; s: Status }[] =
 ];
 
 const MATRIX: [string, string, Status][] = [
-  ["Linux server (Ubuntu, Debian) with Docker", "Apps and models via the ArimaLite agent", "Early access"],
-  ["Managed capacity run by us", "Apps, containers and models", "Early access"],
-  ["NVIDIA GPU server you own", "Model serving with vLLM or Ollama", "Early access"],
+  ["Linux server (Ubuntu, Debian) with Docker", "Apps and containers via the ArimaLite agent", "Early access"],
+  ["Managed capacity run by us", "Apps and containers", "Early access"],
+  ["NVIDIA GPU server you own", "Model serving with vLLM or Ollama", "Planned"],
   ["Your Kubernetes cluster (kubeadm, EKS, GKE)", "Apps and models in isolated namespaces", "Planned"],
   ["AWS and Google Cloud accounts", "Provisioned targets and GPUs", "Planned"],
 ];

@@ -7,9 +7,9 @@ const JOURNEY: { step: string; title: string; text: string; items: [string, Stat
   { step: "01", title: "Connect", text: "Add the infrastructure you already have, or start on ours.",
     items: [["Your own servers, through an outbound agent", "Early access"], ["Capacity managed by us", "Early access"], ["Your Kubernetes cluster or cloud account", "Planned"], ["Customer-owned GPU servers", "Planned"]] },
   { step: "02", title: "Deploy", text: "Ship an application or a model from the same console.",
-    items: [["Apps from a Git repo or container image", "Early access"], ["Models from Hugging Face or your own weights", "Early access"], ["vLLM and Ollama runtimes", "Early access"], ["Helm charts and canary rollouts", "Planned"]] },
+    items: [["Apps from a Git repo or container image", "Early access"], ["Models from Hugging Face or your own weights", "Planned"], ["vLLM and Ollama runtimes", "Planned"], ["Helm charts and canary rollouts", "Planned"]] },
   { step: "03", title: "Operate", text: "See what is running and how it performs.",
-    items: [["Deployment logs, status and history", "Early access"], ["Autoscaling and scale to zero", "Early access"], ["Tokens/sec, time to first token, latency", "Planned"], ["GPU utilization and cost per workload", "Planned"]] },
+    items: [["Deployment logs, status and history", "Early access"], ["Autoscaling and scale to zero", "Planned"], ["Tokens/sec, time to first token, latency", "Planned"], ["GPU utilization and cost per workload", "Planned"]] },
   { step: "04", title: "Govern", text: "Control who can do what, and keep a record.",
     items: [["Secrets per environment", "Early access"], ["Role-based access per project", "Planned"], ["Audit trail and approval gates", "Planned"], ["Image and model scanning", "Planned"]] },
 ];

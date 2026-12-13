@@ -63,10 +63,10 @@ export const SOLUTIONS: Item[] = [
  */
 export type AiCap = { title: string; what: string; status: "Early access" | "Planned"; icon: LucideIcon };
 export const AI_CAPS: AiCap[] = [
-  { title: "Model registry", icon: Library, status: "Early access", what: "Hugging Face models, private and gated models, and your own weights. OCI model artifacts are next." },
-  { title: "Model serving", icon: Server, status: "Early access", what: "vLLM and Ollama templates, or bring your own model server image. TGI is next." },
-  { title: "Inference API", icon: Code2, status: "Early access", what: "OpenAI-compatible endpoints, so existing SDKs and tools work unchanged." },
-  { title: "Model scaling", icon: Gauge, status: "Early access", what: "Autoscaling with demand, and scale to zero when idle." },
+  { title: "Model registry", icon: Library, status: "Planned", what: "Hugging Face models, private and gated models, and your own weights. OCI model artifacts are next." },
+  { title: "Model serving", icon: Server, status: "Planned", what: "vLLM and Ollama templates, or bring your own model server image. TGI is next." },
+  { title: "Inference API", icon: Code2, status: "Planned", what: "OpenAI-compatible endpoints, so existing SDKs and tools work unchanged." },
+  { title: "Model scaling", icon: Gauge, status: "Planned", what: "Autoscaling with demand, and scale to zero when idle." },
   { title: "GPU management", icon: Cpu, status: "Planned", what: "NVIDIA GPU allocation and monitoring across your servers, your cloud accounts and ours." },
   { title: "Model optimization", icon: SlidersHorizontal, status: "Planned", what: "Quantization and request batching to fit more traffic on fewer GPUs." },
   { title: "AI monitoring", icon: Activity, status: "Planned", what: "Tokens per second, time to first token, latency, GPU utilization and cost per model." },

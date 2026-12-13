@@ -9,7 +9,7 @@ export default function Home() {
     <>
       <Hero />
 
-      <Section id="ai" eyebrow="AI deployment" title="From model to production endpoint." intro="Pick a model, pick a runtime, get an OpenAI-compatible endpoint. ArimaLite runs and scales it for you. Every row is marked with what you can use today.">
+      <Section id="ai" eyebrow="AI deployment" title="From model to production endpoint." intro="Pick a model, pick a runtime, get an OpenAI-compatible endpoint. This is what we are building with our pilot teams, and every row shows its real status.">
         <div className="overflow-hidden rounded-[4px] border border-line">
           <table className="w-full text-left text-[15px]">
             <thead className="bg-panel text-[12px] uppercase tracking-wider text-dim">
