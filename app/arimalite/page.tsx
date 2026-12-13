@@ -4,7 +4,7 @@ import { CtaBand, Feature, PageHero, Section, Terminal } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "ArimaLite: AI Deployment Platform",
+  title: "ArimaLite: AI and application deployment control plane",
   description: "Deploy apps, APIs and AI services from Git source or a Docker image on our cloud or your own server. ArimaLite is the platform that ArimaRun and ArimaPods run on.",
   alternates: { canonical: "/arimalite" },
 };
@@ -39,8 +39,8 @@ export default function ArimaLite() {
         deploy
         eyebrow="ArimaLite"
         badge="Early access"
-        title={<>The <span className="grad-text">AI deployment</span> platform.</>}
-        text="Deploy web apps, APIs and AI services from Git source or a Docker image, the way you would on Render. Use our cloud or bring your own server. ArimaRun and ArimaPods run on it."
+        title={<>One control plane for <span className="grad-text">AI and applications.</span></>}
+        text="Deploy web apps, APIs, AI models and inference services from Git source or a Docker image, on our cloud or your own servers, and manage them all from one developer portal. ArimaRun and ArimaPods run on it."
       >
         <Terminal
           title="arimalite"
@@ -49,7 +49,7 @@ export default function ArimaLite() {
             { t: "out", s: "Detected Node.js (Express). Building ..." },
             { t: "out", s: "Provisioning on your chosen target ..." },
             { t: "ok", s: "Live with SSL" },
-            { t: "ok", s: "https://api-acme.cloudobby.com" },
+            { t: "ok", s: "https://api.acme.example.com" },
           ]}
         />
       </PageHero>

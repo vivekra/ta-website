@@ -93,7 +93,17 @@ export function DeployButton({ label = "Deploy on ArimaLite", invert = false, cl
   );
 }
 
-export function CtaBand({ title, text, deploy = false }: { title: string; text: string; deploy?: boolean }) {
+/** The pilot programme is the main call to action while we sign up the first customers. */
+export function PilotButton({ invert = false, className = "" }: { invert?: boolean; className?: string }) {
+  const look = invert ? "btn bg-white text-[#00519d] hover:bg-[#0d1626] hover:text-white" : "btn btn-primary";
+  return (
+    <Link href="/pilot" className={`${look} ${className}`}>
+      Request a demo <ArrowRight size={16} />
+    </Link>
+  );
+}
+
+export function CtaBand({ title, text, deploy = false, pilot = false }: { title: string; text: string; deploy?: boolean; pilot?: boolean }) {
   return (
     <section className="container-x py-12">
       <div className="relative grid items-center gap-10 overflow-hidden rounded-[4px] bg-brand px-8 py-14 text-white md:grid-cols-[1.4fr_1fr] md:px-14 md:py-16">
@@ -101,7 +111,7 @@ export function CtaBand({ title, text, deploy = false }: { title: string; text: 
           <h2 className="max-w-xl text-[32px] font-semibold leading-[1.08] tracking-[-0.025em] md:text-[44px]">{title}</h2>
           <p className="mt-4 max-w-lg text-[18px] leading-snug text-white/80">{text}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            {deploy ? (<><DeployButton invert /><TalkButton ghost invert /></>) : <TalkButton invert />}
+            {pilot ? (<><PilotButton invert /><TalkButton ghost invert /></>) : deploy ? (<><DeployButton invert /><TalkButton ghost invert /></>) : <TalkButton invert />}
           </div>
         </div>
         <ShapeArt className="hidden h-56 w-full justify-self-end opacity-95 md:block" />

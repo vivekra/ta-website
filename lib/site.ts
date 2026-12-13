@@ -1,5 +1,5 @@
 import {
-  Bot, Boxes, Cable, Cpu, Eye, Gauge, Layers, Lock, Rocket, Rows3, ServerCog, Sparkles, Zap, Building2, type LucideIcon,
+  Activity, Bot, Boxes, Cable, Code2, Library, Server, ShieldCheck, SlidersHorizontal, Cpu, Eye, Gauge, Layers, Lock, Rocket, Rows3, ServerCog, Sparkles, Zap, Building2, type LucideIcon,
 } from "lucide-react";
 
 /** ArimaLite console. Every ArimaLite deploy/launch button points here. */
@@ -9,7 +9,7 @@ export const SITE = {
   name: "TechArima",
   url: "https://techarima.com",
   tagline: "Innovate the future",
-  descriptor: "A future technology company building the platforms that put AI and applications into production.",
+  descriptor: "The AI-native, self-service control plane for deploying applications and AI models on Kubernetes, cloud and your own servers.",
   // TODO: confirm a real, monitored mailbox before launch.
   email: "hello@techarima.com",
 };
@@ -18,15 +18,15 @@ export type Item = { href: string; title: string; text: string; icon: LucideIcon
 
 export const PRODUCTS: (Item & { kind: string; status: string })[] = [
   {
-    href: "/arimalite", title: "ArimaLite", kind: "AI Deployment Platform", status: "Early access", icon: Layers,
-    text: "The platform. Deploy apps, APIs and AI services from Git source or a Docker image, on our cloud or your own server. ArimaRun and ArimaPods run on it.",
+    href: "/arimalite", title: "ArimaLite", kind: "Control plane and developer portal", status: "Early access", icon: Layers,
+    text: "One place to deploy and manage applications, AI models and the infrastructure they run on: our cloud, your Kubernetes cluster or your own servers. ArimaRun and ArimaPods run on it.",
   },
   {
     href: "/arimarun", title: "ArimaRun", kind: "Serverless containers", status: "Early access", icon: Boxes,
     text: "Bring a container image, pull from a Docker registry or start from our template registry. It runs as a standalone container that scales with traffic, including to zero.",
   },
   {
-    href: "/arimapods", title: "ArimaPods", kind: "GPU pods", status: "Coming soon", icon: Cpu,
+    href: "/arimapods", title: "ArimaPods", kind: "GPU infrastructure and AI workloads", status: "Coming soon", icon: Cpu,
     text: "Rent a GPU as a container you control, with SSH, Jupyter or an HTTP endpoint. Built for training, fine-tuning and always-on workloads.",
   },
 ];
@@ -54,6 +54,23 @@ export const SOLUTIONS: Item[] = [
   { href: "/solutions/apps", title: "Apps and SaaS", icon: Layers, text: "Ship web apps and APIs without managing clusters." },
   { href: "/solutions/platform-teams", title: "Platform teams", icon: ServerCog, text: "Give developers self-service deploys on your own Kubernetes." },
   { href: "/solutions/startups", title: "Startups and SMEs", icon: Building2, text: "Enterprise-grade deployment without an enterprise-size team." },
+];
+
+/**
+ * AI deployment capabilities, shown on the home page.
+ * status is what a prospect can rely on today. Keep it honest: "Early access" only for what pilots can use now,
+ * "On the roadmap" for everything else. Confirm with the product team before changing a status.
+ */
+export type AiCap = { title: string; what: string; status: "Early access" | "On the roadmap"; icon: LucideIcon };
+export const AI_CAPS: AiCap[] = [
+  { title: "Model registry", icon: Library, status: "Early access", what: "Hugging Face models, private and gated models, and your own weights. OCI model artifacts are next." },
+  { title: "Model serving", icon: Server, status: "Early access", what: "vLLM and Ollama templates, or bring your own model server image. TGI is next." },
+  { title: "Inference API", icon: Code2, status: "Early access", what: "OpenAI-compatible endpoints, so existing SDKs and tools work unchanged." },
+  { title: "Model scaling", icon: Gauge, status: "Early access", what: "Autoscaling with demand, and scale to zero when idle." },
+  { title: "GPU management", icon: Cpu, status: "On the roadmap", what: "NVIDIA GPU allocation and monitoring across your servers, your cloud accounts and ours." },
+  { title: "Model optimization", icon: SlidersHorizontal, status: "On the roadmap", what: "Quantization and request batching to fit more traffic on fewer GPUs." },
+  { title: "AI monitoring", icon: Activity, status: "On the roadmap", what: "Tokens per second, time to first token, latency, GPU utilization and cost per model." },
+  { title: "Model security", icon: ShieldCheck, status: "On the roadmap", what: "Model scanning before deploy, and access control on every endpoint." },
 ];
 
 export const NAV_LINKS = [{ href: "/about", label: "Company" }];

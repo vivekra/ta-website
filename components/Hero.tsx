@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { TalkButton } from "./ui";
+import { PilotButton } from "./ui";
 import { AgentArt } from "./AgentArt";
 
 const FACTS = [
-  { k: "ArimaLite", v: "The AI deployment platform", href: "/arimalite" },
+  { k: "ArimaLite", v: "Control plane and developer portal", href: "/arimalite" },
   { k: "ArimaRun", v: "Serverless containers", href: "/arimarun" },
-  { k: "ArimaPods", v: "GPU pods, coming soon", href: "/arimapods" },
+  { k: "ArimaPods", v: "GPU infrastructure, coming soon", href: "/arimapods" },
 ];
 
 export function Hero() {
@@ -14,17 +14,17 @@ export function Hero() {
     <section className="border-b border-line">
       <div className="container-x grid items-center gap-12 pb-16 pt-14 md:pt-20 lg:grid-cols-[1.2fr_1fr] lg:pb-20">
         <div className="animate-rise">
-          <p className="eyebrow">Future technology company</p>
-          <h1 className="mt-6 text-[52px] font-semibold leading-[0.98] tracking-[-0.035em] md:text-[92px]">
-            Innovate{" "}
+          <p className="eyebrow">AI-native deployment control plane</p>
+          <h1 className="mt-6 text-[44px] font-semibold leading-[0.98] tracking-[-0.035em] md:text-[76px]">
+            Deploy AI and{" "}
             <br />
-            the <span className="text-brand-text">future.</span>
+            applications <span className="text-brand-text">anywhere.</span>
           </h1>
           <p className="mt-8 max-w-xl text-[20px] leading-snug text-dim md:text-[22px]">
-            Deploy AI and applications anywhere, in minutes, on compute you choose.
+            ArimaLite brings application deployment, AI model serving and infrastructure operations into one self-service control plane, across Kubernetes, cloud and your own servers.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <TalkButton />
+            <PilotButton />
             <Link href="/platform" className="btn btn-ghost">See the platform <ArrowRight size={16} /></Link>
           </div>
         </div>
