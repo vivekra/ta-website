@@ -49,7 +49,7 @@ const SECTIONS: LegalSection[] = [
   {
     h: "Limitation of liability",
     body: [
-      "In no event will DigitalQ be liable for damages of any kind, including without limitation direct, incidental or consequential damages (including, but not limited to, damages for lost profits, business interruption and loss of programs or information) arising out of the use of or inability to use TechArima's website, or any information provided on the website, or any claim attributable to errors, omissions or other inaccuracies or interpretations thereof. Some jurisdictions do not allow the limitation or exclusion of liability, so some of the above limitations may not apply to the user.",
+      "In no event will TechArima be liable for damages of any kind, including without limitation direct, incidental or consequential damages (including, but not limited to, damages for lost profits, business interruption and loss of programs or information) arising out of the use of or inability to use TechArima's website, or any information provided on the website, or any claim attributable to errors, omissions or other inaccuracies or interpretations thereof. Some jurisdictions do not allow the limitation or exclusion of liability, so some of the above limitations may not apply to the user.",
     ],
   },
 ];

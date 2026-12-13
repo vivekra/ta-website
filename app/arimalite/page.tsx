@@ -26,7 +26,7 @@ const F = [
   { icon: Boxes, title: "Serverless containers", text: "Run workloads as scale-to-zero containers with ArimaRun.", href: "/arimarun" },
   { icon: Cpu, title: "GPU pods", text: "Rent GPU capacity as a container you control with ArimaPods.", href: "/arimapods" },
   { icon: Gauge, title: "Autoscaling", text: "Scale with demand and keep spend under control.", href: "/platform/scale" },
-  { icon: Network, title: "Your choice of compute", text: "Target DigitalQ, public clouds, your Kubernetes cluster or your own servers.", href: "/platform/connect" },
+  { icon: Network, title: "Your choice of compute", text: "Target public clouds such as AWS and Google Cloud, partner clouds such as DigitalQ, your Kubernetes cluster or your own servers.", href: "/platform/connect" },
   { icon: ShieldCheck, title: "Private by design", text: "Keep apps, models and data in the environment you choose, including your own.", href: "/solutions/private" },
   { icon: HardDrive, title: "Rent out idle GPUs", text: "Optional: list spare GPU capacity as a host and earn from hardware that would sit idle.", href: "/contact" },
 ];
