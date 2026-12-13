@@ -10,10 +10,11 @@ import { Hero3 } from "@/components/samples/Sample3";
 import { Hero4 } from "@/components/samples/Sample4";
 import { Hero5 } from "@/components/samples/Sample5";
 import { Hero6 } from "@/components/samples/Sample6";
+import { Hero7 } from "@/components/samples/Sample7";
 
 export const metadata: Metadata = { title: "Homepage samples", robots: { index: false, follow: false } };
 
-const HEROES: Record<number, () => React.JSX.Element> = { 1: Hero1, 2: Hero2, 3: Hero3, 4: Hero4, 5: Hero5, 6: Hero6 };
+const HEROES: Record<number, () => React.JSX.Element> = { 1: Hero1, 2: Hero2, 3: Hero3, 4: Hero4, 5: Hero5, 6: Hero6, 7: Hero7 };
 
 /** A desktop-width hero shrunk to fit a card, so all first sections can be compared at a glance. */
 function Thumb({ children }: { children: ReactNode }) {

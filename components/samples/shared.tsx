@@ -15,6 +15,7 @@ export const SAMPLES = [
   { n: 4, name: "Enterprise trust", note: "Leads with architecture, security, governance and a compatibility matrix." },
   { n: 5, name: "Developer pilot", note: "Code-first, aimed at AI startups and software teams joining the pilot." },
   { n: 6, name: "Problem-led story", note: "Follows Kissflow's story structure: promise, one scenario, the prototype trap, the better way, proof." },
+  { n: 7, name: "Developer platform", note: "Follows RunPod's structure: lifecycle, one flow, use cases, workload fit, GPUs, FAQ. Positioned on your own infrastructure." },
 ];
 
 /**
