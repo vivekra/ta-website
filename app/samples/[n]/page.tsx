@@ -6,9 +6,10 @@ import { Sample2 } from "@/components/samples/Sample2";
 import { Sample3 } from "@/components/samples/Sample3";
 import { Sample4 } from "@/components/samples/Sample4";
 import { Sample5 } from "@/components/samples/Sample5";
+import { Sample6 } from "@/components/samples/Sample6";
 
 /** Homepage samples for review. Not indexed and not in the sitemap. Remove before launch. */
-const VIEWS: Record<string, () => React.JSX.Element> = { "1": Sample1, "2": Sample2, "3": Sample3, "4": Sample4, "5": Sample5 };
+const VIEWS: Record<string, () => React.JSX.Element> = { "1": Sample1, "2": Sample2, "3": Sample3, "4": Sample4, "5": Sample5, "6": Sample6 };
 
 export function generateStaticParams() {
   return SAMPLES.map((s) => ({ n: String(s.n) }));

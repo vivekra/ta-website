@@ -9,12 +9,13 @@ import { Hero2 } from "@/components/samples/Sample2";
 import { Hero3 } from "@/components/samples/Sample3";
 import { Hero4 } from "@/components/samples/Sample4";
 import { Hero5 } from "@/components/samples/Sample5";
+import { Hero6 } from "@/components/samples/Sample6";
 
 export const metadata: Metadata = { title: "Homepage samples", robots: { index: false, follow: false } };
 
-const HEROES: Record<number, () => React.JSX.Element> = { 1: Hero1, 2: Hero2, 3: Hero3, 4: Hero4, 5: Hero5 };
+const HEROES: Record<number, () => React.JSX.Element> = { 1: Hero1, 2: Hero2, 3: Hero3, 4: Hero4, 5: Hero5, 6: Hero6 };
 
-/** A desktop-width hero shrunk to fit a card, so all five first sections can be compared at a glance. */
+/** A desktop-width hero shrunk to fit a card, so all first sections can be compared at a glance. */
 function Thumb({ children }: { children: ReactNode }) {
   return (
     <div aria-hidden className="pointer-events-none relative h-[190px] overflow-hidden border-b border-line bg-bg" inert>
@@ -29,7 +30,7 @@ export default function Samples() {
     <>
       <section className="container-x pb-10 pt-16">
         <p className="eyebrow">Internal review</p>
-        <h1 className="mt-4 text-[40px] font-semibold tracking-[-0.03em] md:text-[56px]">Five homepage samples</h1>
+        <h1 className="mt-4 text-[40px] font-semibold tracking-[-0.03em] md:text-[56px]">Homepage samples</h1>
         <p className="mt-4 max-w-2xl text-[18px] text-dim">
           Flip through the first section of each sample below, or use the arrow keys. Every sample uses honest status labels, a Request a demo call to action and a clearly marked roadmap.
         </p>

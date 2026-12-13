@@ -5,7 +5,7 @@ import { Badge, IconBox, PilotButton } from "@/components/ui";
 import { HORIZON, type Item } from "@/lib/site";
 
 /**
- * Homepage samples: five alternative homepages built from the two website reviews.
+ * Homepage samples: alternative homepages built from the two website reviews.
  * Preview only (noindex, not in the sitemap). Delete the ones not chosen before launch.
  */
 export const SAMPLES = [
@@ -14,6 +14,7 @@ export const SAMPLES = [
   { n: 3, name: "Console tour", note: "Shows what the product looks like, screen by screen." },
   { n: 4, name: "Enterprise trust", note: "Leads with architecture, security, governance and a compatibility matrix." },
   { n: 5, name: "Developer pilot", note: "Code-first, aimed at AI startups and software teams joining the pilot." },
+  { n: 6, name: "Problem-led story", note: "Follows Kissflow's story structure: promise, one scenario, the prototype trap, the better way, proof." },
 ];
 
 /**
@@ -34,7 +35,7 @@ export function SampleBar({ n }: { n: number }) {
   return (
     <div className="border-b border-line bg-panel">
       <div className="container-x flex flex-wrap items-center gap-x-4 gap-y-2 py-3 text-[13px]">
-        <span className="font-semibold uppercase tracking-[0.14em] text-accent">Homepage sample {n} of 5</span>
+        <span className="font-semibold uppercase tracking-[0.14em] text-accent">Homepage sample {n} of {SAMPLES.length}</span>
         <span className="text-dim">{SAMPLES[n - 1].note}</span>
         <span className="ml-auto flex gap-1">
           {SAMPLES.map((s) => (
