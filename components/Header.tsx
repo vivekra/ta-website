@@ -37,7 +37,7 @@ export function Header() {
                 ))}
               </div>
               <div className="mt-1 rounded-xl bg-panel/70 p-3">
-                <p className="mb-1 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-dim">Exploring next</p>
+                <p className="mb-1 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-dim">Roadmap</p>
                 <div className="flex flex-wrap gap-x-5 gap-y-1 px-1 text-[13px] text-dim">
                   {HORIZON.map((h) => (
                     <Link key={h.title} href={h.href} className="inline-flex items-center gap-1.5 hover:text-ink">

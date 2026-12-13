@@ -31,7 +31,7 @@ export default function Platform() {
               <IconBox icon={h.icon} />
               <h3 className="mt-5 text-[19px] font-semibold">{h.title}</h3>
               <p className="mt-2 text-[15px] text-dim">{h.text}</p>
-              <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-dim">Exploring</p>
+              <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-dim">Roadmap</p>
             </div>
           ))}
         </div>

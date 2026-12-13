@@ -34,7 +34,7 @@ export default function Home() {
           {[
             [ServerCog, "Bring your own servers", "Install one lightweight agent on a VPS or GPU server you own. It connects out to ArimaLite, so you open no inbound ports.", "Early access"],
             [Cloud, "Managed by us", "No infrastructure yet? Run on capacity we operate and move to your own later without changing how you deploy.", "Early access"],
-            [Network, "Your Kubernetes or cloud", "Deploy into an isolated namespace on your own cluster or cloud account, with networking you control.", "On the roadmap"],
+            [Network, "Your Kubernetes or cloud", "Deploy into an isolated namespace on your own cluster or cloud account, with networking you control.", "Planned"],
           ].map(([Icon, t, d, st]) => {
             const I = Icon as typeof Cloud;
             return (
@@ -90,13 +90,13 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section eyebrow="Built for tomorrow" title="Open by design, so the future fits." intro="Every target is an adapter: clouds, clusters, servers and accelerators plug in without changing how you deploy. New technology becomes a new adapter, not a rewrite.">
+      <Section eyebrow="Roadmap" title="Open by design, so the future fits." intro="Every target is an adapter: clouds, clusters, servers and accelerators plug in without changing how you deploy. New technology becomes a new adapter, not a rewrite.">
         <div className="grid gap-5 md:grid-cols-3">
           {HORIZON.map((h) => (
             <div key={h.title} className="card border-dashed">
               <div className="flex items-center justify-between">
                 <IconBox icon={h.icon} />
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-dim">Exploring</span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-dim">Roadmap</span>
               </div>
               <h3 className="mt-5 text-[19px] font-semibold tracking-tight">{h.title}</h3>
               <p className="mt-2 text-[15px] text-dim">{h.text}</p>

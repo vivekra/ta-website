@@ -59,18 +59,18 @@ export const SOLUTIONS: Item[] = [
 /**
  * AI deployment capabilities, shown on the home page.
  * status is what a prospect can rely on today. Keep it honest: "Early access" only for what pilots can use now,
- * "On the roadmap" for everything else. Confirm with the product team before changing a status.
+ * "Planned" for everything else. Confirm with the product team before changing a status.
  */
-export type AiCap = { title: string; what: string; status: "Early access" | "On the roadmap"; icon: LucideIcon };
+export type AiCap = { title: string; what: string; status: "Early access" | "Planned"; icon: LucideIcon };
 export const AI_CAPS: AiCap[] = [
   { title: "Model registry", icon: Library, status: "Early access", what: "Hugging Face models, private and gated models, and your own weights. OCI model artifacts are next." },
   { title: "Model serving", icon: Server, status: "Early access", what: "vLLM and Ollama templates, or bring your own model server image. TGI is next." },
   { title: "Inference API", icon: Code2, status: "Early access", what: "OpenAI-compatible endpoints, so existing SDKs and tools work unchanged." },
   { title: "Model scaling", icon: Gauge, status: "Early access", what: "Autoscaling with demand, and scale to zero when idle." },
-  { title: "GPU management", icon: Cpu, status: "On the roadmap", what: "NVIDIA GPU allocation and monitoring across your servers, your cloud accounts and ours." },
-  { title: "Model optimization", icon: SlidersHorizontal, status: "On the roadmap", what: "Quantization and request batching to fit more traffic on fewer GPUs." },
-  { title: "AI monitoring", icon: Activity, status: "On the roadmap", what: "Tokens per second, time to first token, latency, GPU utilization and cost per model." },
-  { title: "Model security", icon: ShieldCheck, status: "On the roadmap", what: "Model scanning before deploy, and access control on every endpoint." },
+  { title: "GPU management", icon: Cpu, status: "Planned", what: "NVIDIA GPU allocation and monitoring across your servers, your cloud accounts and ours." },
+  { title: "Model optimization", icon: SlidersHorizontal, status: "Planned", what: "Quantization and request batching to fit more traffic on fewer GPUs." },
+  { title: "AI monitoring", icon: Activity, status: "Planned", what: "Tokens per second, time to first token, latency, GPU utilization and cost per model." },
+  { title: "Model security", icon: ShieldCheck, status: "Planned", what: "Model scanning before deploy, and access control on every endpoint." },
 ];
 
 export const NAV_LINKS = [{ href: "/about", label: "Company" }];
