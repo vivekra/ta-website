@@ -22,40 +22,46 @@ const QUESTIONS = [
   "Would you pay for a platform that makes this simpler?",
 ];
 
+export function Hero5() {
+  return (
+    <section className="border-b border-line">
+      <div className="container-x grid items-center gap-12 pb-16 pt-14 md:pt-20 lg:grid-cols-[1fr_1.05fr]">
+        <div className="animate-rise">
+          <p className="eyebrow">For AI startups and software teams</p>
+          <h1 className="mt-6 text-[44px] font-semibold leading-[1] tracking-[-0.035em] md:text-[68px]">
+            From model to endpoint <span className="text-brand-text">in minutes.</span>
+          </h1>
+          <p className="mt-7 max-w-xl text-[20px] leading-snug text-dim">
+            Deploy AI models and applications on your own servers or ours, and get an OpenAI-compatible endpoint, without building the platform yourself.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <PilotButton />
+            <Link href="#demo" className="btn btn-ghost">What the demo covers <ArrowRight size={16} /></Link>
+          </div>
+        </div>
+        <div className="grid gap-3">
+          <Terminal title="connect and deploy" lines={[
+            { t: "cmd", s: "curl -fsSL https://get.example.com/agent | sh" },
+            { t: "ok", s: "Server gpu-1 connected (outbound only)" },
+            { t: "cmd", s: "arimalite deploy model meta-llama/Llama-3.1-8B-Instruct --runtime vllm --target gpu-1" },
+            { t: "out", s: "Pulling weights · starting vLLM ..." },
+            { t: "ok", s: "Endpoint ready: https://chat.acme.example.com/v1" },
+          ]} />
+          <Terminal title="call it like OpenAI" lines={[
+            { t: "cmd", s: "curl https://chat.acme.example.com/v1/chat/completions \\" },
+            { t: "out", s: "  -H \"Authorization: Bearer $API_KEY\" \\" },
+            { t: "out", s: "  -d '{\"model\":\"llama-3.1-8b\",\"messages\":[{\"role\":\"user\",\"content\":\"Hi\"}]}'" },
+          ]} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Sample5() {
   return (
     <>
-      <section className="border-b border-line">
-        <div className="container-x grid items-center gap-12 pb-16 pt-14 md:pt-20 lg:grid-cols-[1fr_1.05fr]">
-          <div className="animate-rise">
-            <p className="eyebrow">For AI startups and software teams</p>
-            <h1 className="mt-6 text-[44px] font-semibold leading-[1] tracking-[-0.035em] md:text-[68px]">
-              From model to endpoint <span className="text-brand-text">in minutes.</span>
-            </h1>
-            <p className="mt-7 max-w-xl text-[20px] leading-snug text-dim">
-              Deploy AI models and applications on your own servers or ours, and get an OpenAI-compatible endpoint, without building the platform yourself.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <PilotButton />
-              <Link href="#demo" className="btn btn-ghost">What the demo covers <ArrowRight size={16} /></Link>
-            </div>
-          </div>
-          <div className="grid gap-3">
-            <Terminal title="connect and deploy" lines={[
-              { t: "cmd", s: "curl -fsSL https://get.example.com/agent | sh" },
-              { t: "ok", s: "Server gpu-1 connected (outbound only)" },
-              { t: "cmd", s: "arimalite deploy model meta-llama/Llama-3.1-8B-Instruct --runtime vllm --target gpu-1" },
-              { t: "out", s: "Pulling weights · starting vLLM ..." },
-              { t: "ok", s: "Endpoint ready: https://chat.acme.example.com/v1" },
-            ]} />
-            <Terminal title="call it like OpenAI" lines={[
-              { t: "cmd", s: "curl https://chat.acme.example.com/v1/chat/completions \\" },
-              { t: "out", s: "  -H \"Authorization: Bearer $API_KEY\" \\" },
-              { t: "out", s: "  -d '{\"model\":\"llama-3.1-8b\",\"messages\":[{\"role\":\"user\",\"content\":\"Hi\"}]}'" },
-            ]} />
-          </div>
-        </div>
-      </section>
+      <Hero5 />
 
       <Section eyebrow="Who it is for" title="Teams that ship AI, without a platform team.">
         <div className="grid gap-5 md:grid-cols-2">

@@ -39,15 +39,21 @@ function MiniConsole() {
   );
 }
 
+export function Hero3() {
+  return (
+    <HeroBlock
+      eyebrow="AI and application deployment platform"
+      title={<>One console for your apps, models <span className="text-brand-text">and GPUs.</span></>}
+      text="Deploy applications and AI models on Kubernetes, cloud or your own servers, then watch them run from the same place. ArimaLite is the self-service control plane that ties it together."
+      aside={<MiniConsole />}
+    />
+  );
+}
+
 export function Sample3() {
   return (
     <>
-      <HeroBlock
-        eyebrow="AI and application deployment platform"
-        title={<>One console for your apps, models <span className="text-brand-text">and GPUs.</span></>}
-        text="Deploy applications and AI models on Kubernetes, cloud or your own servers, then watch them run from the same place. ArimaLite is the self-service control plane that ties it together."
-        aside={<MiniConsole />}
-      />
+      <Hero3 />
 
       <Section eyebrow="Product tour" title="See what you will work with every day." intro="Six screens cover the whole lifecycle. Each one shows whether it is in early access or planned.">
         <ConsoleTour />

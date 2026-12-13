@@ -20,14 +20,20 @@ const PILLARS = [
   { icon: ShieldCheck, title: "Govern", text: "Apply identity, access, policy, audit and approvals across environments.", sub: [[Users, "Access control"], [KeyRound, "Secrets"], [ScrollText, "Audit"]] },
 ] as const;
 
+export function Hero2() {
+  return (
+    <HeroBlock
+      eyebrow="One control plane. Any infrastructure."
+      title={<>Connect. Deploy. Operate. <span className="text-brand-text">Govern.</span></>}
+      text="ArimaLite is the self-service control plane for applications and AI models. Connect your infrastructure once, then deploy, observe and govern everything from one place."
+    />
+  );
+}
+
 export function Sample2() {
   return (
     <>
-      <HeroBlock
-        eyebrow="One control plane. Any infrastructure."
-        title={<>Connect. Deploy. Operate. <span className="text-brand-text">Govern.</span></>}
-        text="ArimaLite is the self-service control plane for applications and AI models. Connect your infrastructure once, then deploy, observe and govern everything from one place."
-      />
+      <Hero2 />
 
       <Section eyebrow="How it works" title="Four steps from infrastructure to production." intro="Every item shows its status, so you know exactly what you can use in a pilot today.">
         <ol className="grid gap-5 lg:grid-cols-4">

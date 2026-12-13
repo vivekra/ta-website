@@ -12,27 +12,33 @@ const FLOW = [
   { icon: Code2, k: "4. Call the endpoint", v: "OpenAI-compatible API, so existing SDKs just work" },
 ];
 
+export function Hero1() {
+  return (
+    <HeroBlock
+      eyebrow="AI-native deployment control plane"
+      title={<>Deploy AI and applications <span className="text-brand-text">anywhere.</span></>}
+      text="ArimaLite brings application deployment, AI model serving and infrastructure operations into one self-service control plane, across Kubernetes, cloud and your own servers."
+      aside={
+        <ol className="grid gap-3">
+          {FLOW.map((f) => (
+            <li key={f.k} className="card flex items-start gap-4 !p-5">
+              <IconBox icon={f.icon} />
+              <span>
+                <span className="block text-[16px] font-semibold">{f.k}</span>
+                <span className="block text-[14px] text-dim">{f.v}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      }
+    />
+  );
+}
+
 export function Sample1() {
   return (
     <>
-      <HeroBlock
-        eyebrow="AI-native deployment control plane"
-        title={<>Deploy AI and applications <span className="text-brand-text">anywhere.</span></>}
-        text="ArimaLite brings application deployment, AI model serving and infrastructure operations into one self-service control plane, across Kubernetes, cloud and your own servers."
-        aside={
-          <ol className="grid gap-3">
-            {FLOW.map((f) => (
-              <li key={f.k} className="card flex items-start gap-4 !p-5">
-                <IconBox icon={f.icon} />
-                <span>
-                  <span className="block text-[16px] font-semibold">{f.k}</span>
-                  <span className="block text-[14px] text-dim">{f.v}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        }
-      />
+      <Hero1 />
 
       <Section eyebrow="AI deployment" title="Everything between a model and a production endpoint." intro="Each capability is marked with what you can use today and what is planned.">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">

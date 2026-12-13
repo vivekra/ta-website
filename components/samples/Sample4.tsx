@@ -29,22 +29,28 @@ const MATRIX: [string, string, Status][] = [
   ["AWS and Google Cloud accounts", "Provisioned targets and GPUs", "Planned"],
 ];
 
+export function Hero4() {
+  return (
+    <HeroBlock
+      eyebrow="Built for teams that need control"
+      title={<>Deploy AI. Anywhere. <span className="text-brand-text">Securely.</span></>}
+      text="ArimaLite is a self-service control plane for applications and AI models that keeps workloads and data in the infrastructure you choose. Here is exactly how it works, and what is ready today."
+      aside={
+        <div className="grid gap-3">
+          {[[Building2, "Your workloads stay on your infrastructure"], [Network, "Outbound-only connection from your servers"], [ShieldCheck, "Every capability labelled, nothing overstated"]].map(([I, t]) => {
+            const Icon = I as typeof Lock;
+            return <div key={t as string} className="card flex items-center gap-4 !p-5"><IconBox icon={Icon} /><span className="font-semibold">{t as string}</span></div>;
+          })}
+        </div>
+      }
+    />
+  );
+}
+
 export function Sample4() {
   return (
     <>
-      <HeroBlock
-        eyebrow="Built for teams that need control"
-        title={<>Deploy AI. Anywhere. <span className="text-brand-text">Securely.</span></>}
-        text="ArimaLite is a self-service control plane for applications and AI models that keeps workloads and data in the infrastructure you choose. Here is exactly how it works, and what is ready today."
-        aside={
-          <div className="grid gap-3">
-            {[[Building2, "Your workloads stay on your infrastructure"], [Network, "Outbound-only connection from your servers"], [ShieldCheck, "Every capability labelled, nothing overstated"]].map(([I, t]) => {
-              const Icon = I as typeof Lock;
-              return <div key={t as string} className="card flex items-center gap-4 !p-5"><IconBox icon={Icon} /><span className="font-semibold">{t as string}</span></div>;
-            })}
-          </div>
-        }
-      />
+      <Hero4 />
 
       <Section eyebrow="Architecture" title="How the pieces fit." intro="The control plane runs centrally. The data plane, where your apps and models actually run, sits in the environment you choose.">
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
