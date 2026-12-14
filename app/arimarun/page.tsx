@@ -56,16 +56,16 @@ export default function ArimaRun() {
             { t: "cmd", s: "arimarun deploy --image registry.example.com/acme/shop:1.0" },
             { t: "out", s: "Pulling image from your registry ..." },
             { t: "out", s: "Rolling out revision shop-00012 ..." },
-            { t: "ok", s: "https://shop-acme.cloudobby.com  (min 0, max 10)" },
+            { t: "ok", s: "https://shop.acme.example.com  (min 0, max 10)" },
           ]}
         />
       </PageHero>
-      <Section eyebrow="Capabilities" title="The Cloud Run workflow, as a service.">
+      <Section eyebrow="Capabilities" title="A container in, a scaling URL out.">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {F.map((f) => <Feature key={f.title} item={f} />)}
         </div>
       </Section>
-      <Section eyebrow="Familiar" title="If you know Cloud Run, you know ArimaRun." intro="Same mental model: a container in, an autoscaling URL out. ArimaRun is part of the ArimaLite platform.">
+      <Section eyebrow="Familiar" title="How ArimaRun works, in familiar terms." intro="A container in, an autoscaling URL out. ArimaRun is part of the ArimaLite platform.">
         <div className="overflow-hidden rounded-2xl border border-line">
           <table className="w-full text-left text-[15px]">
             <thead className="bg-panel text-[12px] uppercase tracking-wider text-dim">

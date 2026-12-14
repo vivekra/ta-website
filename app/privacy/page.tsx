@@ -20,7 +20,7 @@ const SECTIONS: LegalSection[] = [
   {
     h: "ArimaAI chat and voice",
     body: [
-      "ArimaAI is an AI assistant. Text chat messages are processed by an AI service to produce replies. Voice conversations run through a real-time voice service, which handles your microphone audio during the call.",
+      "ArimaAI is an AI assistant. Chat messages and voice calls go through a real-time communication service (LiveKit) to the same AI assistant, which produces the replies. If that service is unavailable, chat messages are sent to an AI service directly. During a voice call the service handles your microphone audio.",
       "Please do not share passwords, card numbers or other sensitive data with the assistant. If you ask for a callback, the name and the email or phone number you give are passed to the TechArima team so they can contact you.",
     ],
   },

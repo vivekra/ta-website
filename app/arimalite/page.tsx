@@ -4,7 +4,7 @@ import { CtaBand, Feature, PageHero, Section, Terminal } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "ArimaLite: AI Deployment Platform",
+  title: "ArimaLite: AI and application deployment control plane",
   description: "Deploy apps, APIs and AI services from Git source or a Docker image on our cloud or your own server. ArimaLite is the platform that ArimaRun and ArimaPods run on.",
   alternates: { canonical: "/arimalite" },
 };
@@ -26,7 +26,7 @@ const F = [
   { icon: Boxes, title: "Serverless containers", text: "Run workloads as scale-to-zero containers with ArimaRun.", href: "/arimarun" },
   { icon: Cpu, title: "GPU pods", text: "Rent GPU capacity as a container you control with ArimaPods.", href: "/arimapods" },
   { icon: Gauge, title: "Autoscaling", text: "Scale with demand and keep spend under control.", href: "/platform/scale" },
-  { icon: Network, title: "Your choice of compute", text: "Target DigitalQ, public clouds, your Kubernetes cluster or your own servers.", href: "/platform/connect" },
+  { icon: Network, title: "Your choice of compute", text: "Target public clouds such as AWS and Google Cloud, partner clouds, your Kubernetes cluster or your own servers.", href: "/platform/connect" },
   { icon: ShieldCheck, title: "Private by design", text: "Keep apps, models and data in the environment you choose, including your own.", href: "/solutions/private" },
   { icon: HardDrive, title: "Rent out idle GPUs", text: "Optional: list spare GPU capacity as a host and earn from hardware that would sit idle.", href: "/contact" },
 ];
@@ -39,8 +39,8 @@ export default function ArimaLite() {
         deploy
         eyebrow="ArimaLite"
         badge="Early access"
-        title={<>The <span className="grad-text">AI deployment</span> platform.</>}
-        text="Deploy web apps, APIs and AI services from Git source or a Docker image, the way you would on Render. Use our cloud or bring your own server. ArimaRun and ArimaPods run on it."
+        title={<>One control plane for <span className="grad-text">AI and applications.</span></>}
+        text="Deploy web apps, APIs, AI models and inference services from Git source or a Docker image, on our cloud or your own servers, and manage them all from one developer portal. ArimaRun and ArimaPods run on it."
       >
         <Terminal
           title="arimalite"
@@ -49,7 +49,7 @@ export default function ArimaLite() {
             { t: "out", s: "Detected Node.js (Express). Building ..." },
             { t: "out", s: "Provisioning on your chosen target ..." },
             { t: "ok", s: "Live with SSL" },
-            { t: "ok", s: "https://api-acme.cloudobby.com" },
+            { t: "ok", s: "https://api.acme.example.com" },
           ]}
         />
       </PageHero>

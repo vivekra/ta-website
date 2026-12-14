@@ -40,7 +40,7 @@ export function ModelSources() {
           ))}
         </div>
         <p className="mt-6 max-w-3xl text-[14px] text-dim">
-          Model licences differ and some restrict commercial use, so each model shows its licence before you deploy. Model sources and templates are rolling out with early access.
+          Model licences differ and some restrict commercial use, so each model shows its licence before you deploy. Model sources and templates are planned and are being built with our pilot teams.
         </p>
       </div>
     </Section>

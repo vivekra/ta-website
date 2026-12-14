@@ -28,7 +28,7 @@ export function Footer() {
         <Col title="Products" items={PRODUCTS} />
         <Col title="Solutions" items={SOLUTIONS} />
         <Col title="Platform" items={SUITE} />
-        <Col title="Company" items={[{ href: "/about", title: "About" }, { href: "/contact", title: "Contact" }]} />
+        <Col title="Company" items={[{ href: "/about", title: "About" }, { href: "/pilot", title: "Request a demo" }, { href: "/contact", title: "Contact" }]} />
         <div className="text-[14px]">
           <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-dim">ArimaAI</p>
           <ul className="space-y-2">

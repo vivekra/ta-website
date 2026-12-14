@@ -16,18 +16,18 @@ type Scene = {
 
 const SCENES: Record<string, Scene> = {
   models: {
-    aria: "Apps call one endpoint on ArimaRun, which serves models on GPU and CPU across DigitalQ, cloud and your own servers",
+    aria: "Apps call one endpoint on ArimaRun, which serves models on GPU and CPU across public clouds, partner clouds and your own servers",
     leftLabel: "YOUR APPS", left: [{ t: "Web app", s: "POST /v1/chat" }, { t: "Mobile app", s: "POST /v1/chat" }, { t: "Agent", s: "POST /v1/chat" }],
     hub: { t: "One endpoint", s: "OpenAI-compatible", f: ["Route", "Scale", "Observe"] },
     rightLabel: "MODELS", right: [{ t: "Open-weight model", s: "GPU replicas, autoscaled" }, { t: "Custom model", s: "GPU replicas, autoscaled" }, { t: "Small model", s: "CPU replicas, autoscaled" }],
-    footLabel: "RUNS ON COMPUTE YOU CHOOSE", chips: ["DigitalQ", "Cloud", "Your servers"],
+    footLabel: "RUNS ON COMPUTE YOU CHOOSE", chips: ["Cloud", "Partner cloud", "Your servers"],
   },
   agents: {
     aria: "Callers reach always-on voice, chat and workflow agents that ArimaRun runs and restarts as managed services",
     leftLabel: "YOUR CALLERS", left: [{ t: "Phone", s: "live voice call" }, { t: "Web chat", s: "site visitors" }, { t: "Your app", s: "API request" }],
     hub: { t: "Always on", s: "Managed agent runtime", f: ["Run", "Restart", "Observe"] },
     rightLabel: "AGENTS", right: [{ t: "Voice agent", s: "answers in real time" }, { t: "Chat agent", s: "answers in your tone" }, { t: "Workflow agent", s: "hands work to tools" }],
-    footLabel: "RUNS ON COMPUTE YOU CHOOSE", chips: ["DigitalQ", "Cloud", "Your servers"],
+    footLabel: "RUNS ON COMPUTE YOU CHOOSE", chips: ["Cloud", "Partner cloud", "Your servers"],
   },
   private: {
     aria: "Your people and apps reach private models and data that ArimaLite deploys inside your own cloud account, cluster or servers",
@@ -41,7 +41,7 @@ const SCENES: Record<string, Scene> = {
     leftLabel: "YOUR USERS", left: [{ t: "Browser", s: "web traffic" }, { t: "Mobile app", s: "API traffic" }, { t: "Partner API", s: "service calls" }],
     hub: { t: "ArimaRun", s: "Containers, no cluster", f: ["Build", "Deploy", "Scale"] },
     rightLabel: "YOUR PRODUCT", right: [{ t: "Web app", s: "scales with traffic" }, { t: "API service", s: "scales to zero when idle" }, { t: "Background worker", s: "runs jobs on demand" }],
-    footLabel: "RUNS ON", chips: ["DigitalQ", "AWS", "Google Cloud"],
+    footLabel: "RUNS ON", chips: ["AWS", "Google Cloud", "Partner clouds"],
   },
   "platform-teams": {
     aria: "Several teams deploy through one platform with shared policy and access, into dev, staging and production environments",
@@ -55,7 +55,7 @@ const SCENES: Record<string, Scene> = {
     leftLabel: "YOUR PRODUCT", left: [{ t: "Prototype", s: "ship in minutes" }, { t: "First users", s: "start small" }, { t: "Launch", s: "grow with demand" }],
     hub: { t: "ArimaRun", s: "Start small, grow later", f: ["Deploy", "Scale", "Support"] },
     rightLabel: "WHAT YOU SKIP", right: [{ t: "No cluster setup", s: "no Kubernetes upkeep" }, { t: "No idle waste", s: "scale to zero when quiet" }, { t: "No going alone", s: "our team helps you pick" }],
-    footLabel: "RUNS ON", chips: ["DigitalQ", "Cloud", "Your servers"],
+    footLabel: "RUNS ON", chips: ["Cloud", "Partner cloud", "Your servers"],
   },
 };
 

@@ -1,41 +1,60 @@
 import Link from "next/link";
-import { ArrowRight, Bot, Globe, Workflow } from "lucide-react";
-import { Hero } from "@/components/Hero";
+import { ArrowRight, Cloud, Network, ServerCog } from "lucide-react";
+import { ProductFacts } from "@/components/Hero";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
+import { HERO_SLIDES } from "@/components/home/HeroSlides";
 import { Badge, CtaBand, Feature, IconBox, Section } from "@/components/ui";
-import { HORIZON, PRODUCTS, SOLUTIONS, SUITE } from "@/lib/site";
+import { AI_CAPS, HORIZON, PRODUCTS, SOLUTIONS, SUITE } from "@/lib/site";
 
 export default function Home() {
   return (
     <>
-      <Hero />
+      <HeroCarousel slides={HERO_SLIDES.map((s, k) => ({ name: s.name, node: s.render(k === 0) }))} />
+      <ProductFacts />
 
-      <section className="container-x py-20 md:py-28">
-        <p className="eyebrow">Your own digital world</p>
-        <h2 className="mt-4 max-w-3xl text-[36px] font-semibold leading-[1.05] tracking-[-0.03em] md:text-[56px]">
-          Create your own <span className="grad-text">digital world.</span>
-        </h2>
-        <p className="mt-5 max-w-2xl text-[20px] leading-snug text-dim">
-          Let automation do the repetitive work, let AI assist you along the way, and put what you build live on compute you choose.
-        </p>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+      <Section id="ai" eyebrow="AI deployment" title="From model to production endpoint." intro="Pick a model, pick a runtime, get an OpenAI-compatible endpoint. This is what we are building with our pilot teams, and every row shows its real status.">
+        <div className="overflow-hidden rounded-[4px] border border-line">
+          <table className="w-full text-left text-[15px]">
+            <thead className="bg-panel text-[12px] uppercase tracking-wider text-dim">
+              <tr><th className="p-4">Capability</th><th className="p-4">What you get</th><th className="hidden p-4 md:table-cell">Status</th></tr>
+            </thead>
+            <tbody>
+              {AI_CAPS.map((c) => (
+                <tr key={c.title} className="border-t border-line align-top">
+                  <td className="p-4 font-semibold"><span className="flex items-center gap-3"><c.icon size={18} className="shrink-0 text-brand-text" aria-hidden />{c.title}</span></td>
+                  <td className="p-4 text-dim">{c.what}<span className="mt-2 block md:hidden">{c.status === "Early access" ? <Badge>{c.status}</Badge> : <span className="text-[11px] font-semibold uppercase tracking-wider text-dim">{c.status}</span>}</span></td>
+                  <td className="hidden whitespace-nowrap p-4 md:table-cell">{c.status === "Early access" ? <Badge>{c.status}</Badge> : <span className="text-[11px] font-semibold uppercase tracking-wider text-dim">{c.status}</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <Link href="/solutions/models" className="link-arrow mt-8">AI model hosting <ArrowRight size={14} /></Link>
+      </Section>
+
+      <Section eyebrow="Run it where it belongs" title="Your GPUs, your cloud, or ours." intro="Most teams already have some infrastructure. ArimaLite deploys onto it instead of making you move.">
+        <div className="grid gap-5 md:grid-cols-3">
           {[
-            [Workflow, "Automate", "Deploy, scale and roll back with one flow instead of manual steps."],
-            [Bot, "AI assistance", "Models, agents and assistants run as managed services, and ArimaAI helps you get started."],
-            [Globe, "Your world, your compute", "Run on DigitalQ, public clouds, your Kubernetes cluster or your own servers."],
-          ].map(([Icon, t, d]) => {
-            const I = Icon as typeof Workflow;
+            [ServerCog, "Bring your own servers", "Install one lightweight agent on a VPS or GPU server you own. It connects out to ArimaLite, so you open no inbound ports.", "Early access"],
+            [Cloud, "Managed by us", "No infrastructure yet? Run on capacity we operate and move to your own later without changing how you deploy.", "Early access"],
+            [Network, "Your Kubernetes or cloud", "Deploy into an isolated namespace on your own cluster or cloud account, with networking you control.", "Planned"],
+          ].map(([Icon, t, d, st]) => {
+            const I = Icon as typeof Cloud;
             return (
               <div key={t as string} className="card">
-                <IconBox icon={I} />
+                <div className="flex items-center justify-between">
+                  <IconBox icon={I} />
+                  {st === "Early access" ? <Badge>Early access</Badge> : <span className="text-[11px] font-semibold uppercase tracking-wider text-dim">{st as string}</span>}
+                </div>
                 <h3 className="mt-5 text-[19px] font-semibold tracking-tight">{t as string}</h3>
                 <p className="mt-2 text-[15px] text-dim">{d as string}</p>
               </div>
             );
           })}
         </div>
-      </section>
+      </Section>
 
-      <Section eyebrow="Products" title="Every AI workload. One platform." intro="ArimaLite is the platform. ArimaRun and ArimaPods are the ways to run on it: serverless containers and GPU pods. Choose what fits the workload.">
+      <Section eyebrow="Products" title="One control plane. Two ways to run." intro="ArimaLite is the control plane and developer portal. ArimaRun runs serverless containers and ArimaPods runs GPU workloads, both managed from the same console.">
         <div className="grid gap-5 md:grid-cols-3">
           {PRODUCTS.map((p) => (
             <Link key={p.href} href={p.href} className="card card-hover group flex flex-col !p-8">
@@ -74,13 +93,13 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section eyebrow="Built for tomorrow" title="Open by design, so the future fits." intro="Every target is an adapter: clouds, clusters, servers and accelerators plug in without changing how you deploy. New technology becomes a new adapter, not a rewrite.">
+      <Section eyebrow="Roadmap" title="Open by design, so the future fits." intro="Every target is an adapter: clouds, clusters, servers and accelerators plug in without changing how you deploy. New technology becomes a new adapter, not a rewrite.">
         <div className="grid gap-5 md:grid-cols-3">
           {HORIZON.map((h) => (
             <div key={h.title} className="card border-dashed">
               <div className="flex items-center justify-between">
                 <IconBox icon={h.icon} />
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-dim">Exploring</span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-dim">Roadmap</span>
               </div>
               <h3 className="mt-5 text-[19px] font-semibold tracking-tight">{h.title}</h3>
               <p className="mt-2 text-[15px] text-dim">{h.text}</p>
@@ -89,7 +108,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <CtaBand title="Build on what comes next." text="ArimaLite and ArimaRun are in early access and ArimaPods is coming soon. Tell us what you want to deploy and we will get you set up." />
+      <CtaBand pilot title="See it on your workload." text="We are working closely with a small number of AI startups and software teams. Book a short call and a demo, and we will set up a technical pilot on your own deployment." />
     </>
   );
 }
