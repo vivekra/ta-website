@@ -14,7 +14,7 @@ import os
 import aiohttp
 from dotenv import load_dotenv
 from livekit import agents
-from livekit.agents import Agent, AgentSession, JobContext, JobProcess, RunContext, WorkerOptions, cli, function_tool
+from livekit.agents import Agent, AgentSession, JobContext, JobProcess, RoomInputOptions, RoomOutputOptions, RunContext, WorkerOptions, cli, function_tool
 from livekit.plugins import silero
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
 
@@ -25,8 +25,9 @@ log = logging.getLogger("techarima-agent")
 
 
 class TechArimaAssistant(Agent):
-    def __init__(self) -> None:
+    def __init__(self, channel: str = "voice") -> None:
         super().__init__(instructions=instructions())
+        self.channel = channel
 
     @function_tool
     async def request_callback(self, context: RunContext, name: str, contact: str, topic: str) -> str:
@@ -39,7 +40,7 @@ class TechArimaAssistant(Agent):
             topic: One short sentence on what they need (early access, demo, pricing, support...).
         """
         hook = os.getenv("CALLBACK_WEBHOOK_URL")
-        payload = {"name": name, "contact": contact, "topic": topic, "source": "techarima-website-voice-agent"}
+        payload = {"name": name, "contact": contact, "topic": topic, "source": f"techarima-website-{self.channel}-agent"}
         if not hook:
             log.warning("CALLBACK_WEBHOOK_URL not set; callback request only logged: %s", payload)
             return "Recorded. Tell the caller the team will get back to them."
@@ -59,6 +60,12 @@ def prewarm(proc: JobProcess) -> None:
 
 
 async def entrypoint(ctx: JobContext) -> None:
+    # One agent, two front ends. The website sets a participant attribute mode=text for the chat
+    # panel (typed messages in, text replies out, no audio) and mode=voice for the call widget.
+    await ctx.connect()
+    participant = await ctx.wait_for_participant()
+    text_only = participant.attributes.get("mode") == "text"
+
     # Uses LiveKit Inference, so only your LiveKit credentials are needed (no extra provider keys).
     session = AgentSession(
         stt="assemblyai/universal-streaming:en",
@@ -67,13 +74,19 @@ async def entrypoint(ctx: JobContext) -> None:
         vad=ctx.proc.userdata["vad"],
         turn_detection=MultilingualModel(),
     )
-    await session.start(room=ctx.room, agent=TechArimaAssistant())
-    await session.generate_reply(
-        instructions="Greet the visitor warmly in one or two short sentences, say you are ArimaAI, TechArima's AI assistant, "
-        "and say you can help with ArimaLite, ArimaRun, ArimaPods, hosting an AI model including where to get a model "
-        "(model sources such as our catalog or Hugging Face), or early access. Then ask what they would like to know."
+    await session.start(
+        room=ctx.room,
+        agent=TechArimaAssistant("chat" if text_only else "voice"),
+        # Typed messages arrive on the lk.chat topic; replies stream back as text on lk.transcription.
+        room_input_options=RoomInputOptions(text_enabled=True, audio_enabled=not text_only),
+        room_output_options=RoomOutputOptions(transcription_enabled=True, audio_enabled=not text_only),
     )
-
+    if not text_only:
+        await session.generate_reply(
+            instructions="Greet the visitor warmly in one or two short sentences, say you are ArimaAI, TechArima's AI assistant, "
+            "and say you can help with ArimaLite, ArimaRun, ArimaPods, hosting an AI model including where to get a model "
+            "(model sources such as our catalog or Hugging Face), or early access. Then ask what they would like to know."
+        )
 
 if __name__ == "__main__":
     cli.run_app(WorkerOptions(entrypoint_fnc=entrypoint, prewarm_fnc=prewarm))
