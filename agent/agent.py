@@ -43,7 +43,7 @@ class TechArimaAssistant(Agent):
         if not hook:
             # Name and contact are personal data: keep them out of the logs.
             log.warning("CALLBACK_WEBHOOK_URL not set; callback request NOT delivered (topic: %s)", topic)
-            return "Recorded. Tell the caller the team will get back to them."
+            return "The request could not be submitted. Apologise and suggest emailing hello@techarima.com or the website Contact page."
         try:
             async with aiohttp.ClientSession() as s:
                 async with s.post(hook, json=payload, timeout=aiohttp.ClientTimeout(total=8)) as r:
