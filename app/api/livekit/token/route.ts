@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 // Very small in-memory limiter (per server instance). Use Upstash/Vercel KV for strict limits.
 const hits = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 6;
+const MAX_PER_WINDOW = 12; // voice calls and chat sessions share this budget
 
 function limited(ip: string) {
   const now = Date.now();
@@ -33,7 +33,16 @@ export async function POST(req: Request) {
   const room = `ta-${randomUUID().slice(0, 12)}`;
   const identity = `visitor-${randomUUID().slice(0, 8)}`;
 
-  const at = new AccessToken(key, secret, { identity, name: "Website visitor", ttl: "10m" });
+  // "text" sessions are the chat panel: the same agent answers in text and stays silent.
+  let mode: "voice" | "text" = "voice";
+  try {
+    const body = (await req.json()) as { mode?: string };
+    if (body?.mode === "text") mode = "text";
+  } catch {
+    /* no body means voice */
+  }
+
+  const at = new AccessToken(key, secret, { identity, name: "Website visitor", ttl: mode === "text" ? "30m" : "10m", attributes: { mode } });
   at.addGrant({ room, roomJoin: true, canPublish: true, canSubscribe: true, canPublishData: true });
 
   return Response.json({ token: await at.toJwt(), url });
