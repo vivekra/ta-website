@@ -14,9 +14,8 @@ import os
 import aiohttp
 from dotenv import load_dotenv
 from livekit import agents
-from livekit.agents import Agent, AgentSession, JobContext, JobProcess, RoomInputOptions, RoomOutputOptions, RunContext, WorkerOptions, cli, function_tool
+from livekit.agents import Agent, AgentSession, JobContext, JobProcess, RunContext, WorkerOptions, cli, function_tool, inference, room_io
 from livekit.plugins import silero
-from livekit.plugins.turn_detector.multilingual import MultilingualModel
 
 from knowledge import instructions
 
@@ -67,19 +66,36 @@ async def entrypoint(ctx: JobContext) -> None:
     text_only = participant.attributes.get("mode") == "text"
 
     # Uses LiveKit Inference, so only your LiveKit credentials are needed (no extra provider keys).
+    # Written for livekit-agents 1.9 (see requirements.txt): turn detection uses the built-in
+    # inference.TurnDetector through turn_handling, which replaced the old turn_detector plugin.
     session = AgentSession(
         stt="assemblyai/universal-streaming:en",
         llm="openai/gpt-4.1-mini",
         tts="cartesia/sonic-2:9626c31c-bec5-4cca-baa8-f8ba9e84c8bc",
         vad=ctx.proc.userdata["vad"],
-        turn_detection=MultilingualModel(),
+        turn_handling={"turn_detection": inference.TurnDetector()},
     )
+
+    # Log what the agent hears and does, so `lk agent logs` shows where a conversation stalls.
+    # Transcripts can contain personal data, so only their length is logged.
+    @session.on("user_input_transcribed")
+    def _on_transcript(ev) -> None:  # noqa: ANN001
+        if ev.is_final:
+            log.info("user said something (%d chars)", len(ev.transcript))
+
+    @session.on("agent_state_changed")
+    def _on_state(ev) -> None:  # noqa: ANN001
+        log.info("agent state %s -> %s", ev.old_state, ev.new_state)
+
+    @session.on("error")
+    def _on_error(ev) -> None:  # noqa: ANN001
+        log.error("session error from %s: %s", type(ev.source).__name__, ev.error)
+
     await session.start(
         room=ctx.room,
         agent=TechArimaAssistant("chat" if text_only else "voice"),
         # Typed messages arrive on the lk.chat topic; replies stream back as text on lk.transcription.
-        room_input_options=RoomInputOptions(text_enabled=True, audio_enabled=not text_only),
-        room_output_options=RoomOutputOptions(transcription_enabled=True, audio_enabled=not text_only),
+        room_options=room_io.RoomOptions(text_input=True, audio_input=not text_only, audio_output=not text_only, text_output=True),
     )
     if not text_only:
         await session.generate_reply(
