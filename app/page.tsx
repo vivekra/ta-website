@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Cloud, Network, ServerCog } from "lucide-react";
+import { ProductFacts } from "@/components/Hero";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { HERO_SLIDES } from "@/components/home/HeroSlides";
 import { Badge, CtaBand, Feature, IconBox, Section } from "@/components/ui";
@@ -9,6 +10,7 @@ export default function Home() {
   return (
     <>
       <HeroCarousel slides={HERO_SLIDES.map((s, k) => ({ name: s.name, node: s.render(k === 0) }))} />
+      <ProductFacts />
 
       <Section id="ai" eyebrow="AI deployment" title="From model to production endpoint." intro="Pick a model, pick a runtime, get an OpenAI-compatible endpoint. This is what we are building with our pilot teams, and every row shows its real status.">
         <div className="overflow-hidden rounded-[4px] border border-line">

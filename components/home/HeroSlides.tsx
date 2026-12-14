@@ -2,9 +2,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, Building2, Code2, Cpu, Library, Network, ShieldCheck } from "lucide-react";
 import { IconBox, PilotButton, Terminal } from "@/components/ui";
+import { AgentArt } from "@/components/AgentArt";
 
 /**
- * The seven homepage-sample heroes, shown one at a time in the homepage carousel.
+ * The original hero followed by the seven homepage-sample heroes, shown one at a time in the homepage carousel.
  * Only the first slide uses an <h1>; the others use <h2> with the same look, so the page keeps one main heading.
  * Anything not built yet is marked as illustrative or planned, never shown as running.
  */
@@ -127,9 +128,10 @@ export type HeroSlide = { name: string; render: (first: boolean) => ReactNode };
 export const HERO_SLIDES: HeroSlide[] = [
   { name: "Deploy AI and applications anywhere", render: (first) => (
     <Slide first={first} eyebrow="AI-native deployment control plane"
-      title={<>Deploy AI and applications <span className="text-brand-text">anywhere.</span></>}
+      title={<>Deploy AI and <br />applications <span className="text-brand-text">anywhere.</span></>}
       text="ArimaLite brings application deployment, AI model serving and infrastructure operations into one self-service control plane, across Kubernetes, cloud and your own servers."
-      aside={<FlowList />} />
+      aside={<AgentArt className="mx-auto h-auto w-full max-w-[560px] lg:justify-self-end" />}
+      secondary={<Link href="/platform" className="btn btn-ghost">See the platform <ArrowRight size={16} /></Link>} />
   ) },
   { name: "Connect, deploy, operate, govern", render: (first) => (
     <Slide first={first} eyebrow="One control plane. Any infrastructure."
@@ -163,5 +165,11 @@ export const HERO_SLIDES: HeroSlide[] = [
     <Slide first={first} eyebrow="The AI deployment platform for any infrastructure"
       title={<>Your GPUs. Your cloud. <span className="text-brand-text">One platform.</span></>}
       text="Experiment, deploy and scale AI models and the apps around them, on GPU servers you own, your cloud account or capacity we run. No lock-in to a single GPU provider." />
+  ) },
+  { name: "Pick a model, get an endpoint", render: (first) => (
+    <Slide first={first} eyebrow="AI-native deployment control plane"
+      title={<>Deploy AI and applications <span className="text-brand-text">anywhere.</span></>}
+      text="ArimaLite brings application deployment, AI model serving and infrastructure operations into one self-service control plane, across Kubernetes, cloud and your own servers."
+      aside={<FlowList />} />
   ) },
 ];
