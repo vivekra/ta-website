@@ -56,3 +56,9 @@ If LiveKit is not configured or the agent does not join within 12 seconds, the c
    "Connecting to ArimaAI…" and the answer streams in. Then try the voice call.
 
 What the assistant may say lives in `agent/knowledge.py` (keep `lib/knowledge.ts` in sync for the fallback).
+
+## Leads to a spreadsheet
+
+`integrations/leads-sheet.gs` is a Google Apps Script web app that appends every lead to a Google Sheet
+(columns: Received at, Source, Name, Email, Phone, Topic / message, Status, Notes). Setup steps are at the top of the file.
+Use its URL (with `?key=...`) as both `CALLBACK_WEBHOOK_URL` (LiveKit agent secret) and `CONTACT_WEBHOOK_URL` (Netlify).
