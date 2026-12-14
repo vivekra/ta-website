@@ -4,7 +4,7 @@ import { CtaBand, IconBox, Section } from "@/components/ui";
 import { AI_CAPS, PRODUCTS } from "@/lib/site";
 import { HeroBlock, HonestyNote, RoadmapStrip, StatusTag } from "./shared";
 
-/** Sample 1: AI first. The model-to-endpoint flow is the hero, then the full AI capability table. */
+/** Homepage (chosen from sample 1, "AI first"): the model-to-endpoint flow in the hero, then the AI capability table. */
 const FLOW = [
   { icon: Library, k: "1. Pick a model", v: "Hugging Face, private or gated models, or your own weights" },
   { icon: Cpu, k: "2. Pick a runtime", v: "vLLM, Ollama or your own model server image" },
@@ -12,13 +12,14 @@ const FLOW = [
   { icon: Code2, k: "4. Call the endpoint", v: "OpenAI-compatible API, so existing SDKs just work" },
 ];
 
-export function Hero1() {
+export function HomeHero() {
   return (
     <HeroBlock
       eyebrow="AI-native deployment control plane"
       title={<>Deploy AI and applications <span className="text-brand-text">anywhere.</span></>}
       text="ArimaLite brings application deployment, AI model serving and infrastructure operations into one self-service control plane, across Kubernetes, cloud and your own servers."
       aside={
+        <div>
         <ol className="grid gap-3">
           {FLOW.map((f) => (
             <li key={f.k} className="card flex items-start gap-4 !p-5">
@@ -30,15 +31,17 @@ export function Hero1() {
             </li>
           ))}
         </ol>
+        <p className="mt-4 flex items-center gap-3 text-[14px] text-dim"><StatusTag s="Planned" /> AI model serving is in development with our pilot teams.</p>
+        </div>
       }
     />
   );
 }
 
-export function Sample1() {
+export function HomePage() {
   return (
     <>
-      <Hero1 />
+      <HomeHero />
 
       <Section eyebrow="AI deployment" title="Everything between a model and a production endpoint." intro="Each capability is marked with what you can use today and what is planned.">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">

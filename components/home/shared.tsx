@@ -4,20 +4,7 @@ import type { ReactNode } from "react";
 import { Badge, IconBox, PilotButton } from "@/components/ui";
 import { HORIZON, type Item } from "@/lib/site";
 
-/**
- * Homepage samples: alternative homepages built from the two website reviews.
- * Preview only (noindex, not in the sitemap). Delete the ones not chosen before launch.
- */
-export const SAMPLES = [
-  { n: 1, name: "AI first", note: "Leads with the model-to-endpoint flow and the AI capability table." },
-  { n: 2, name: "User journey", note: "Organised around Connect, Deploy, Operate and Govern." },
-  { n: 3, name: "Console tour", note: "Shows what the product looks like, screen by screen." },
-  { n: 4, name: "Enterprise trust", note: "Leads with architecture, security, governance and a compatibility matrix." },
-  { n: 5, name: "Developer pilot", note: "Code-first, aimed at AI startups and software teams joining the pilot." },
-  { n: 6, name: "Problem-led story", note: "Follows Kissflow's story structure: promise, one scenario, the prototype trap, the better way, proof." },
-  { n: 7, name: "Developer platform", note: "Follows RunPod's structure: lifecycle, one flow, use cases, workload fit, GPUs, FAQ. Positioned on your own infrastructure." },
-];
-
+/** Shared building blocks for the homepage: status labels, hero, roadmap and the honesty note. */
 /**
  * Capability status. Keep it honest: "Early access" only for what pilot users can use today,
  * "Planned" for everything else. These are best guesses and must be confirmed by the product team.
@@ -29,26 +16,6 @@ export function StatusTag({ s }: { s: Status }) {
     <Badge>Early access</Badge>
   ) : (
     <span className="inline-flex items-center rounded-[2px] border border-line px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-dim">Planned</span>
-  );
-}
-
-export function SampleBar({ n }: { n: number }) {
-  return (
-    <div className="border-b border-line bg-panel">
-      <div className="container-x flex flex-wrap items-center gap-x-4 gap-y-2 py-3 text-[13px]">
-        <span className="font-semibold uppercase tracking-[0.14em] text-accent">Homepage sample {n} of {SAMPLES.length}</span>
-        <span className="text-dim">{SAMPLES[n - 1].note}</span>
-        <span className="ml-auto flex gap-1">
-          {SAMPLES.map((s) => (
-            <Link key={s.n} href={`/samples/${s.n}`} aria-current={s.n === n ? "page" : undefined}
-              className={`inline-flex h-8 min-w-8 items-center justify-center rounded-[3px] border px-2 font-semibold ${s.n === n ? "border-brand bg-brand text-white" : "border-line hover:border-brand"}`}>
-              {s.n}
-            </Link>
-          ))}
-          <Link href="/samples" className="ml-2 inline-flex h-8 items-center px-2 font-semibold text-brand-text hover:underline">All</Link>
-        </span>
-      </div>
-    </div>
   );
 }
 
@@ -100,7 +67,7 @@ export function RoadmapStrip() {
 export function HonestyNote() {
   return (
     <p className="container-x pb-4 text-[13px] text-dim">
-      Status labels show what pilot users can use today (Early access) and what is not built yet (Planned). Terminal and console views are illustrative. We do not hold SOC 2, ISO 27001 or PCI DSS certification.
+      Status labels show what pilot users can use today (Early access) and what is not built yet (Planned). We do not hold SOC 2, ISO 27001 or PCI DSS certification.
     </p>
   );
 }
