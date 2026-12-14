@@ -41,7 +41,8 @@ class TechArimaAssistant(Agent):
         hook = os.getenv("CALLBACK_WEBHOOK_URL")
         payload = {"name": name, "contact": contact, "topic": topic, "source": f"techarima-website-{self.channel}-agent"}
         if not hook:
-            log.warning("CALLBACK_WEBHOOK_URL not set; callback request only logged: %s", payload)
+            # Name and contact are personal data: keep them out of the logs.
+            log.warning("CALLBACK_WEBHOOK_URL not set; callback request NOT delivered (topic: %s)", topic)
             return "Recorded. Tell the caller the team will get back to them."
         try:
             async with aiohttp.ClientSession() as s:
